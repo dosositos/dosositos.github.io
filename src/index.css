@@ -94,6 +94,37 @@
   --t-brillo: 240 168 191;
 }
 
+/* ── En Navidad la habitación cambia de luz ─────────────────────
+   El modo osito se vuelve bosque de pinos de noche. El modo osita se
+   vuelve rojo vino, que es el color favorito de verdad de ella, el del
+   vestido de noviembre. Los acentos no se tocan: el dorado y el rosa ya
+   eran los de cada uno. Lo pone y lo quita ProveedorTemporada. */
+[data-temporada='navidad'] {
+  /* Barrer la nieve es arrastrar el dedo de lado, y Chrome entiende eso
+     como «volver atrás»: la sacaba de la página a media barrida. */
+  overscroll-behavior-x: none;
+}
+
+[data-temporada='navidad'][data-tema='osito'] {
+  --t-fondo: #05130d;
+  --t-fondo-2: #0f3324;
+  --t-superficie: #12301f;
+  --t-superficie-2: #1a402b;
+  --t-borde: #2f6046;
+  --t-texto: #f3ede0;
+  --t-texto-suave: #abc6b4;
+}
+
+[data-temporada='navidad'][data-tema='osita'] {
+  --t-fondo: #1a0610;
+  --t-fondo-2: #451026;
+  --t-superficie: #3d1026;
+  --t-superficie-2: #501833;
+  --t-borde: #7d3352;
+  --t-texto: #f8ebee;
+  --t-texto-suave: #d9acba;
+}
+
 /* `inline` hace que las utilidades apunten a la variable viva,
    así el cambio de tema es instantáneo y sin recompilar nada. */
 @theme inline {

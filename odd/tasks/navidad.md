@@ -36,7 +36,7 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 
 ## Tareas
 - [x] **T1** Temporada y fechas (`src/lib/temporada.ts`, arreglo del 24). Ruta: directa.
-- [ ] **T2** Nieve que se acumula y se barre. Ruta: escritor delegado (2+ archivos).
+- [x] **T2** Nieve que se acumula y se barre. Ruta: escritor delegado (2+ archivos no triviales).
 - [ ] **T3** Escena del árbol, fotos, adornos y paisaje por página. Ruta: escritor delegado.
 - [ ] **T4** Sobre, carta cifrada y jardín de los meses. Ruta: escritor delegado.
 - [ ] **T5** Repaso de textos, pruebas en pantalla de teléfono y computadora, documentación.
@@ -50,4 +50,5 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 6. `npm run revisar` y `npm run build` pasan.
 
 ## Evidencia
-(se llena al cerrar cada tarea)
+- **T1** `effa7d5`: `navidad:probar` 26 comprobaciones en verde, `typecheck` limpio.
+- **T2**: manto con 12 comprobaciones en verde; en Chrome táctil, una barrida bajó la nieve de 1918 a 1354 y a los 9 s iba por 1663, sin mover la página. Se apagó el «atrás» por arrastre lateral, que sacaba de la web al barrer.

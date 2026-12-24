@@ -1,4 +1,5 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react'
+import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 export type Tema = 'osito' | 'osita'
 
@@ -12,7 +13,14 @@ const Contexto = createContext<ContextoTema | null>(null)
 
 const LLAVE = 'dosositos:tema'
 
+/** La barra del navegador va del mismo color que el fondo de cada modo. */
+const BARRA = {
+  siempre: { osito: '#070b1b', osita: '#100a1e' },
+  navidad: { osito: '#05130d', osita: '#1a0610' },
+}
+
 export function ProveedorTema({ children }: { children: ReactNode }) {
+  const { navidad } = useTemporada()
   const [tema, setTema] = useState<Tema>(() => {
     const guardado = localStorage.getItem(LLAVE)
     return guardado === 'osita' || guardado === 'osito' ? guardado : 'osito'
@@ -23,8 +31,8 @@ export function ProveedorTema({ children }: { children: ReactNode }) {
     localStorage.setItem(LLAVE, tema)
     // La barra del navegador en el móvil también se pinta del color
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', tema === 'osito' ? '#070b1b' : '#100a1e')
-  }, [tema])
+    meta?.setAttribute('content', BARRA[navidad ? 'navidad' : 'siempre'][tema])
+  }, [tema, navidad])
 
   return (
     <Contexto.Provider

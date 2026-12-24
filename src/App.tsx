@@ -14,6 +14,9 @@ import { Frasco } from '@/paginas/Frasco'
 import { Juego } from '@/paginas/Juego'
 import { LineaDelTiempo } from '@/paginas/LineaDelTiempo'
 import { Momento } from '@/paginas/Momento'
+import { CapaDeMantos, CoposDeNieve } from '@/navidad/Nieve'
+import { ProveedorTemporada, useTemporada } from '@/navidad/ProveedorTemporada'
+import { esNochebuena } from '@/lib/temporada'
 import { Playlist } from '@/paginas/Playlist'
 import { Portada } from '@/paginas/Portada'
 
@@ -122,6 +125,7 @@ function Marco() {
   const { pathname } = location
   const vuelve = useNavigationType() === NavigationType.Pop
   const enPortada = pathname === '/'
+  const { ahora, navidad } = useTemporada()
 
   /* El juego de la luna se toma la pantalla entera: nada de pétalos,
      peluches escondidos ni pie de página encima del canvas. El botón
@@ -159,7 +163,9 @@ function Marco() {
 
   return (
     <>
-      {!enLuna && <Petalos cantidad={14} />}
+      {/* En Navidad los pétalos le dejan el aire a la nieve. Menos el 24,
+          que es de los dos: ese día caen juntos. */}
+      {!enLuna && (!navidad || esNochebuena(ahora)) && <Petalos cantidad={14} />}
 
       {/* En la luna los botones se quedan exactamente donde estaban: el
           juego se arma alrededor de ellos y ahí no se esconden nunca. En
@@ -215,6 +221,7 @@ function Marco() {
               <Hoja key={pathname}>
                 <ScrollAlInicio clave={location.key} vuelve={vuelve} />
                 {rutas}
+                {navidad && <CapaDeMantos />}
               </Hoja>
             </AnimatePresence>
           )}
@@ -235,18 +242,29 @@ function Marco() {
   )
 }
 
+/** Lo que la Navidad le pone encima a todo, puerta incluida. En la luna no nieva. */
+function Ambiente() {
+  const { navidad } = useTemporada()
+  const { pathname } = useLocation()
+  if (!navidad || pathname === '/luna') return null
+  return <CoposDeNieve />
+}
+
 export default function App() {
   return (
     // `reducedMotion="user"`: si el teléfono pide menos movimiento, los
     // `motion.*` dejan de desplazarse y solo se funden. El CSS ya lo hacía.
     <MotionConfig reducedMotion="user">
-      <ProveedorTema>
-        {/* El cielo va fuera del candado: la puerta también merece estrellas */}
-        <CieloEstrellado cantidad={70} />
-        <Candado>
-          <Marco />
-        </Candado>
-      </ProveedorTema>
+      <ProveedorTemporada>
+        <ProveedorTema>
+          {/* El cielo va fuera del candado: la puerta también merece estrellas */}
+          <CieloEstrellado cantidad={70} />
+          <Ambiente />
+          <Candado>
+            <Marco />
+          </Candado>
+        </ProveedorTema>
+      </ProveedorTemporada>
     </MotionConfig>
   )
 }

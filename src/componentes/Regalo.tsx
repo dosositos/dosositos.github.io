@@ -6,6 +6,7 @@ import { REGALO, type SobreRegalo } from '@/content/regalo'
 import { abrirSobreUnaVez, claveRecordada } from '@/lib/cripto'
 import { celebracionDeHoy } from '@/lib/celebraciones'
 import { desglosar, frasearDesglose } from '@/lib/tiempo'
+import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 /**
  * EL REGALO DEL 24 DE AGOSTO
@@ -60,9 +61,10 @@ export function Regalo() {
   /** Si la abrió ahora mismo, la caja se destapa animada; si no, ya está destapada. */
   const estreno = useRef(!yaSeAbrio())
 
-  const celebracion = celebracionDeHoy()
-  const conocernos = frasearDesglose(desglosar(new Date(FECHAS.nosConocimos.fecha)))
-  const novios = frasearDesglose(desglosar(new Date(FECHAS.novios.fecha)))
+  const { ahora } = useTemporada()
+  const celebracion = celebracionDeHoy(ahora)
+  const conocernos = frasearDesglose(desglosar(new Date(FECHAS.nosConocimos.fecha), ahora))
+  const novios = frasearDesglose(desglosar(new Date(FECHAS.novios.fecha), ahora))
 
   /* ── El enlace, descifrado antes de que le haga falta ─────────── */
   useEffect(() => {

@@ -12,6 +12,7 @@ import { REGALO } from '@/content/regalo'
 import { celebracionDeHoy } from '@/lib/celebraciones'
 import { diasQueFaltan, proximoAniversario, proximoMesiversario } from '@/lib/tiempo'
 import { useTrazo } from '@/lib/trazo'
+import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 const SECCIONES = [
   { a: '/linea-del-tiempo', icono: '📖', titulo: 'nuestra historia', texto: 'la línea del tiempo, momento por momento' },
@@ -23,12 +24,13 @@ const SECCIONES = [
 ]
 
 export function Portada() {
-  const celebracion = celebracionDeHoy()
+  const { ahora } = useTemporada()
+  const celebracion = celebracionDeHoy(ahora)
   // Solo cuentan las fechas de novios: el 24 de noviembre y el 24 de cada mes.
-  const proximoNovios = proximoAniversario(11, 24)
-  const proximoMes = proximoMesiversario(24)
-  const faltanAniversario = diasQueFaltan(proximoNovios)
-  const faltanMes = diasQueFaltan(proximoMes)
+  const proximoNovios = proximoAniversario(11, 24, ahora)
+  const proximoMes = proximoMesiversario(24, ahora)
+  const faltanAniversario = diasQueFaltan(proximoNovios, ahora)
+  const faltanMes = diasQueFaltan(proximoMes, ahora)
   // El título se subraya a mano cuando ya terminó de aparecer (el desenfoque
   // y la subida duran casi un segundo y medio).
   const subrayado = useTrazo<HTMLSpanElement>({

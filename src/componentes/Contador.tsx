@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { conSeparador, desglosar, fechaLarga, frasearDesglose } from '@/lib/tiempo'
 import { useTrazo } from '@/lib/trazo'
+import { ahoraMismo } from '@/navidad/reloj'
 
 type Formato = 'calendario' | 'dias' | 'vivo'
 
@@ -52,13 +53,13 @@ function CifraEncerrada({ children, flor, retraso }: { children: ReactNode; flor
 export function Contador({ desde, titulo, subtitulo, flor = 'var(--t-acento)', retraso = 0 }: Props) {
   const fechaInicio = new Date(desde)
   const [formato, setFormato] = useState<Formato>('calendario')
-  const [d, setD] = useState(() => desglosar(fechaInicio))
+  const [d, setD] = useState(() => desglosar(fechaInicio, ahoraMismo()))
 
   useEffect(() => {
     // En modo "vivo" latimos cada segundo; en los otros basta cada minuto.
     const periodo = formato === 'vivo' ? 1000 : 30_000
-    const id = setInterval(() => setD(desglosar(fechaInicio)), periodo)
-    setD(desglosar(fechaInicio))
+    const id = setInterval(() => setD(desglosar(fechaInicio, ahoraMismo())), periodo)
+    setD(desglosar(fechaInicio, ahoraMismo()))
     return () => clearInterval(id)
   }, [desde, formato])
 

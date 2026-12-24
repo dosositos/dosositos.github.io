@@ -9,6 +9,7 @@
  * computadora esté en otra parte.
  */
 import assert from 'node:assert/strict'
+import { Manto, TOPE } from '@/navidad/manto'
 import { celebracionDeHoy } from '@/lib/celebraciones'
 import {
   anioDeNavidad, esNavidad, esNochebuena, frasearMeses, mesesDeNovios, sobreAbierto,
@@ -60,3 +61,35 @@ es(celebracionDeHoy(a('2026-11-24T08:00'))?.clave, 'aniversarioNovios')
 es(celebracionDeHoy(a('2027-01-24T08:00'))?.clave, 'mesiversario')
 
 console.log(`  ✓ ${hechas} comprobaciones de fechas`)
+
+// ── La nieve ──────────────────────────────────────────────────────
+hechas = 0
+const si = (algo, que) => es(Boolean(algo), true, que)
+
+const m = new Manto(340, 16)
+const alEmpezar = m.total()
+si(alEmpezar > 0, 'arranca con algo de nieve')
+si(m.alturas[0] === 0 && m.alturas[m.columnas - 1] < 0.5, 'en las puntas no hay')
+si(m.base[0] > m.base[10] && m.base[40] === 0, 'el filo baja en la esquina redonda')
+
+const quitada = m.barrer(170, 23)
+si(quitada > 0, 'barrer quita')
+si(m.en(170).altura < 0.01, 'y deja pelado donde pasó el dedo')
+si(Math.abs(alEmpezar - m.total() - quitada) < 0.01, 'lo que quita es lo que falta')
+
+const antesDeAsentar = m.total()
+for (let i = 0; i < 50; i++) m.asentar()
+si(Math.abs(m.total() - antesDeAsentar) < 0.05, 'al derrumbarse no se pierde nieve')
+si(m.en(170 - 21).altura < m.en(100).altura, 'los bordes del hueco se suavizan')
+
+for (let i = 0; i < 3000; i++) {
+  m.crecer(0.2)
+  m.depositar(170, 1)
+}
+si(m.alturas.every((h, i) => h <= m.topes[i] + 0.01), 'nunca pasa del tope de su columna')
+si(Math.max(...m.alturas) <= TOPE, 'ni del tope de todos')
+si(m.total() > alEmpezar, 'y con el rato vuelve a llenarse')
+
+const pastilla = new Manto(200, 100)
+si(pastilla.base.every(Number.isFinite), 'una pastilla no da números imposibles')
+console.log(`  ✓ ${hechas} comprobaciones de la nieve`)
