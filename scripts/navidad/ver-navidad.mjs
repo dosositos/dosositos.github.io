@@ -190,15 +190,27 @@ const PASADAS = {
   async pies() {
     const rutas = ['/', '/linea-del-tiempo', '/juego', '/diccionario', '/frasco', '/playlist', '/estadisticas', '/momento/dos-anios']
     await Promise.all([[360, 780], [1366, 768], [1920, 940]].map(async ([ancho, alto]) => {
-      for (const ruta of rutas) {
+      // De a tres por ancho, para que no tarde tanto ni ahogue la máquina.
+      const cola = [...rutas]
+      const turno = async () => {
+        const ruta = cola.shift()
+        if (!ruta) return
         const nombre = `pie-${ancho}${ruta === '/' ? '-portada' : ruta.replaceAll('/', '-')}`
         const pag = await abrir({ fecha: '2026-12-24T10:00', ruta, nombre, ancho, alto })
         await sinBaile(pag, nombre)
         await pag.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
         await pag.waitForTimeout(900)
+        // La nieve es el suelo: debajo no puede quedar ni un píxel de página.
+        const sobra = await pag.evaluate(() => {
+          const suelo = document.querySelector('#nv-suelo').closest('svg').getBoundingClientRect().bottom
+          return Math.round(document.documentElement.scrollHeight - (suelo + scrollY))
+        })
+        if (Math.abs(sobra) > 1) quejas.push(`${nombre}: sobran ${sobra} px debajo de la nieve`)
         await foto(pag, nombre)
         await pag.context().close()
+        await turno()
       }
+      await Promise.all([turno(), turno(), turno()])
     }))
   },
 

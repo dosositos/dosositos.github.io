@@ -204,10 +204,14 @@ function Marco() {
           página entera bailaba. `clip` y no `hidden`, que no se vuelve
           contenedor de scroll y un `sticky` de adentro seguiría pegándose
           a la pantalla. En la luna no hace falta, y ahí no se toca nada. */}
-      <div className={enLuna ? 'relative' : 'relative overflow-x-clip'}>
+      <div
+        className={
+          enLuna ? 'relative' : `relative overflow-x-clip ${navidad ? 'flex min-h-[100dvh] flex-col' : ''}`
+        }
+      >
         {!enLuna && <PeluchesEscondidos />}
 
-        <main className="relative">
+        <main className={navidad && !enLuna ? 'relative w-full flex-1' : 'relative'}>
           {enLuna ? (
             /* La luna no se anima al entrar ni al salir: tiene su propia
                entrada, con la luna latiendo, y un fundido encima peleaba
@@ -229,18 +233,27 @@ function Marco() {
           )}
         </main>
 
-        {navidad && !enLuna && <PaisajeNevado />}
-
-        <footer className="px-[max(1rem,env(safe-area-inset-left))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] text-center text-xs text-texto-suave/50">
-          hecho con las manos por {' '}osito{' '} para {' '}osita
-        </footer>
+        {navidad && !enLuna ? (
+          <PaisajeNevado>
+            <footer className="absolute inset-x-0 bottom-[max(1rem,calc(env(safe-area-inset-bottom)+0.5rem))] text-center text-xs text-[#3f5674]">
+              hecho con las manos por {' '}osito{' '} para {' '}osita
+            </footer>
+            <div className="absolute inset-x-0 bottom-9">
+              <AsomoDeLaTortuga />
+            </div>
+          </PaisajeNevado>
+        ) : (
+          <footer className="px-[max(1rem,env(safe-area-inset-left))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] text-center text-xs text-texto-suave/50">
+            hecho con las manos por {' '}osito{' '} para {' '}osita
+          </footer>
+        )}
 
         {/* Debajo de la firma, lo último de la página: la tortuga del
             juego de la luna pasa caminando, se asusta de que la miren y
             se esconde. Una página por día, y en el juego nunca: ahí
             vive, y adelantar algo que ya se está viendo no es adelantar
-            nada. */}
-        {!enLuna && <AsomoDeLaTortuga />}
+            nada. En Navidad ya pasó arriba, por la nieve. */}
+        {!enLuna && !navidad && <AsomoDeLaTortuga />}
       </div>
     </>
   )

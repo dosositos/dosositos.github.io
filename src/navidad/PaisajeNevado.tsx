@@ -29,7 +29,7 @@ const PINOS: { x: number; y: number; escala: number; solo?: string }[] = [
   { x: 97, y: 134, escala: 0.75, solo: 'hidden lg:block' },
 ]
 
-/** Una loma de lado a lado. Abajo se deshace en la noche, donde va la firma. */
+/** Una loma de lado a lado, maciza hasta el borde de abajo: es el suelo de la página. */
 function Loma({ alto, id, trazo, colores }: { alto: string; id: string; trazo: string; colores: [string, string] }) {
   const cima = trazo.match(/V(\d+)/)![1]
   return (
@@ -38,7 +38,6 @@ function Loma({ alto, id, trazo, colores }: { alto: string; id: string; trazo: s
       preserveAspectRatio="none"
       aria-hidden
       className={`absolute bottom-0 w-full ${alto}`}
-      style={{ maskImage: 'linear-gradient(to bottom, #000 45%, transparent)' }}
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
@@ -52,7 +51,7 @@ function Loma({ alto, id, trazo, colores }: { alto: string; id: string; trazo: s
 }
 
 /** La loma donde termina cada página, con alguien distinto parado ahí. */
-export function PaisajeNevado() {
+export function PaisajeNevado({ children }: { children?: React.ReactNode }) {
   const { pathname } = useLocation()
   const { quien, frase } = VECINOS[pathname] ?? VECINO_DE_SIEMPRE
   const sinMovimiento = useReducedMotion() ?? false
@@ -117,6 +116,10 @@ export function PaisajeNevado() {
           )}
         </AnimatePresence>
       </div>
+
+      {/* La firma y la tortuga van pisando la nieve. Debajo de ella dejaban
+          una franja vacía, y la página tiene que terminar aquí. */}
+      {children}
     </div>
   )
 }
