@@ -67,4 +67,4 @@ Ruta: directa, son ajustes de lo ya entendido en T2, T3 y T4.
 - [x] **T3** El paisaje del pie se recortaba en pantallas anchas. Rehecho con alto fijo. `navidad:ver pies` mira el final de ocho páginas a 360, 1366 y 1920 px.
 - [x] **T3** El regalo de agosto salió de la portada y vive en el momento `dos-anios`.
 - [x] **T4** Jardín cerrado en 24 flores, sin capullo (cambia el criterio 3: 24 y no 25).
-- [x] **T4** Carta reescrita con sus indicaciones. Pendiente su visto bueno.
+- [x] **T4** Carta reescrita con sus indicaciones y aprobada por él.
