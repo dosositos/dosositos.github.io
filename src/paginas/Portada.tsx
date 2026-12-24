@@ -22,7 +22,7 @@ const SECCIONES = [
   { a: '/juego', icono: '🎯', titulo: '¿quién dijo esto?', texto: 'a ver si te acordás de lo que decimos' },
   { a: '/diccionario', icono: '📓', titulo: 'diccionario oso', texto: 'las palabras que solo existen aquí' },
   { a: '/frasco', icono: '🫙', titulo: 'frasco de mensajitos', texto: 'sacá una estrellita cuando la necesités' },
-  { a: '/playlist', icono: '🎵', titulo: 'nuestras canciones', texto: 'y por qué cada una es nuestra' },
+  { a: '/playlist', icono: '🎵', titulo: 'nuestras canciones', texto: 'las que nos hemos dedicado' },
   { a: '/estadisticas', icono: '📊', titulo: 'nuestro chat en números', texto: 'cuánto hablamos y quién gana en qué' },
 ]
 

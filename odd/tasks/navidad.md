@@ -55,11 +55,11 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 - **T2** quedó en `08dbbd8`.
 - **T3**: árbol apagado, encendido y con los tres regalos abiertos, Santa saludando y las siete páginas miradas en captura a 360 y 412 px. `revisar` cuenta 29 fotos (antes 26) porque ya mira también las de `navidad.ts`.
 - **T3** quedó en `1739b5a`.
-- **T4**: `navidad:ver sobre` pasa de las 23:59 del 23 a las 00:00 del 24 con la página abierta: antes no abre ni pide la carta, después sí, y el jardín llega a 25 flores. Escape cierra. Portada a 360 y 412 px, computadora, movimiento reducido y puerta, sin errores ni baile de lado. `revisar` se cae si falta `navidad.enc`. Pendiente: que Armando apruebe la carta.
+- **T4**: `navidad:ver sobre` pasa de las 23:59 del 23 a las 00:00 del 24 con la página abierta: antes no abre ni pide la carta, después sí, y el jardín llega a 25 flores. Escape cierra. Portada a 360 y 412 px, computadora, movimiento reducido y puerta, sin errores ni baile de lado. `revisar` se cae si falta `navidad.enc`.
 - **T5**: páginas, movimiento reducido, sobre y barrido repetidos sin errores ni baile de lado (nieve 1875 → 1301 → 1630). `navidad:probar`, `typecheck`, `revisar` y `build` en verde. Los pétalos se esconden con movimiento reducido. No probado: teléfono real ni Safari.
 
 ## Siguiente paso
-Armando aprueba la carta y decide si se publica.
+Publicado en `main` el 23 dic 2026. Falta que Armando lo mire en su iPhone. En diciembre de 2027, la carta de ese año.
 
 ## Correcciones de Armando (23 dic, noche)
 Ruta: directa, son ajustes de lo ya entendido en T2, T3 y T4.
@@ -68,3 +68,7 @@ Ruta: directa, son ajustes de lo ya entendido en T2, T3 y T4.
 - [x] **T3** El regalo de agosto salió de la portada y vive en el momento `dos-anios`.
 - [x] **T4** Jardín cerrado en 24 flores, sin capullo (cambia el criterio 3: 24 y no 25).
 - [x] **T4** Carta reescrita con sus indicaciones y aprobada por él.
+- [x] **T3** Ícono de la pestaña: las dos caritas, con gorrito del 1 dic al 15 ene (`5092cd8`). Comprobado con tres fechas.
+- [x] **T3** La página termina en la nieve, con la firma y la tortuga encima (`278cec7`). `navidad:ver pies` se queja si sobra un píxel debajo.
+- [x] **T3** Regalos numerados y en orden, con un globito que dice cuál toca (`bff4391`). `navidad:ver escena` intenta abrir el 3 y el 2 antes del 1.
+- [x] Las notas de relleno de la playlist ya no se ven: `porQue` es opcional hasta que Armando las escriba.

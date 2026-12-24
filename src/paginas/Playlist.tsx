@@ -80,7 +80,9 @@ export function Playlist() {
                 {c.artista}
               </span>
             </div>
-            <p className="fuente-mano mt-3 text-lg leading-snug text-texto-suave">{c.porQue}</p>
+            {c.porQue && (
+              <p className="fuente-mano mt-3 text-lg leading-snug text-texto-suave">{c.porQue}</p>
+            )}
             {c.dedicadaPor && (
               <p className="mt-3 text-xs uppercase tracking-[0.18em] text-acento/70">
                 la dedicó {c.dedicadaPor}

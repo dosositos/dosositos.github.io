@@ -459,6 +459,11 @@ teléfono**, que es lo único que ningún arnés contesta.
 de septiembre se empujó. De aquí en adelante, lo que se toque lo va a ver ella
 en cuanto se suba: conviene mirarlo dos veces.
 
+**La Navidad está publicada** desde el 23 de diciembre de 2026 y se quita sola el
+15 de enero (`odd/tasks/navidad.md`). Quedan dos cosas de Armando: mirarla en su
+iPhone, y contar por qué es especial cada canción, que las diez de la playlist
+están sin nota (`porQue` en `src/content/playlist.ts`).
+
 ### Lo primero, y esto sí lo podés hacer vos solo
 
 **Arreglá `npm run luna:ver`, o borralo.** Está roto desde que se metió el

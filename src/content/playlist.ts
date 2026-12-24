@@ -15,21 +15,24 @@ export interface Cancion {
   artista: string
   /** Enlace de Spotify: https://open.spotify.com/track/XXXX */
   spotify?: string
-  /** Por qué es nuestra. Esto es lo que más importa. */
-  porQue: string
+  /**
+   * Por qué es nuestra. Esto es lo que más importa. Mientras no la escribás,
+   * la tarjeta sale sin nota. Para ponerla: porQue: 'lo que quieras contar',
+   */
+  porQue?: string
   dedicadaPor?: 'osito 🐻' | 'osita 🎀' | 'ambos'
 }
 
 export const playlist: Cancion[] = [
-  { titulo: 'Te amo', artista: 'Franco de Vita', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
-  { titulo: 'Buscarte lejos', artista: 'Duki', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osito 🐻' },
-  { titulo: 'Por ti me casaré', artista: 'Eros Ramazzotti', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
-  { titulo: 'Especial', artista: 'Eladio Carrión', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osito 🐻' },
-  { titulo: 'Motivos', artista: 'Luis Miguel', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
-  { titulo: 'Alma dinamita', artista: 'WOS', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osito 🐻' },
-  { titulo: 'Somos novios', artista: 'Luis Miguel', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
-  { titulo: 'Soy yo', artista: 'Luis Miguel', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
-  { titulo: 'Mi favorita', artista: 'Rios y Chanell', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osito 🐻' },
-  { titulo: 'Ojos color sol', artista: 'Calle 13 y Silvio Rodríguez', porQue: 'Añadir nota aquí - Añadir nota aquí - Añadir nota aquí', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Te amo', artista: 'Franco de Vita', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Buscarte lejos', artista: 'Duki', dedicadaPor: 'osito 🐻' },
+  { titulo: 'Por ti me casaré', artista: 'Eros Ramazzotti', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Especial', artista: 'Eladio Carrión', dedicadaPor: 'osito 🐻' },
+  { titulo: 'Motivos', artista: 'Luis Miguel', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Alma dinamita', artista: 'WOS', dedicadaPor: 'osito 🐻' },
+  { titulo: 'Somos novios', artista: 'Luis Miguel', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Soy yo', artista: 'Luis Miguel', dedicadaPor: 'osita 🎀' },
+  { titulo: 'Mi favorita', artista: 'Rios y Chanell', dedicadaPor: 'osito 🐻' },
+  { titulo: 'Ojos color sol', artista: 'Calle 13 y Silvio Rodríguez', dedicadaPor: 'osita 🎀' },
   
 ]
