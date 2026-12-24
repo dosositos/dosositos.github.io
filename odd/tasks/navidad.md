@@ -39,7 +39,7 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 - [x] **T2** Nieve que se acumula y se barre. Ruta: escritor delegado (2+ archivos no triviales).
 - [x] **T3** Escena del árbol, fotos, adornos y paisaje por página. Ruta: escritor delegado (2+ archivos no triviales).
 - [x] **T4** Sobre, carta cifrada y jardín de los meses. Ruta: escritor delegado (2+ archivos no triviales).
-- [ ] **T5** Repaso de textos, pruebas en pantalla de teléfono y computadora, documentación.
+- [x] **T5** Repaso de textos, pruebas en pantalla de teléfono y computadora, documentación.
 
 ## Criterios de aceptación
 1. 30 nov y 16 ene: la web se ve como siempre. 1 dic a 15 ene: navideña.
@@ -56,3 +56,7 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 - **T3**: árbol apagado, encendido y con los tres regalos abiertos, Santa saludando y las siete páginas miradas en captura a 360 y 412 px. `revisar` cuenta 29 fotos (antes 26) porque ya mira también las de `navidad.ts`.
 - **T3** quedó en `1739b5a`.
 - **T4**: `navidad:ver sobre` pasa de las 23:59 del 23 a las 00:00 del 24 con la página abierta: antes no abre ni pide la carta, después sí, y el jardín llega a 25 flores. Escape cierra. Portada a 360 y 412 px, computadora, movimiento reducido y puerta, sin errores ni baile de lado. `revisar` se cae si falta `navidad.enc`. Pendiente: que Armando apruebe la carta.
+- **T5**: páginas, movimiento reducido, sobre y barrido repetidos sin errores ni baile de lado (nieve 1875 → 1301 → 1630). `navidad:probar`, `typecheck`, `revisar` y `build` en verde. Los pétalos se esconden con movimiento reducido. No probado: teléfono real ni Safari.
+
+## Siguiente paso
+Armando aprueba la carta y decide si se publica.

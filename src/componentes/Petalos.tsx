@@ -35,7 +35,7 @@ export function Petalos({ cantidad = 14 }: { cantidad?: number }) {
   }, [cantidad])
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden motion-reduce:hidden">
       {petalos.map((p, i) => (
         <span
           key={i}

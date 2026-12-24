@@ -130,6 +130,15 @@ los mensajitos textuales son voz de verdad; ahí los dedazos y los alargues son
 el punto. El skill entra sobre los relatos, las notas, los pies de foto y los
 textos de pantalla, que son la voz de Armando contando.
 
+**La Navidad se pone sola.** Del 1 de diciembre al 15 de enero, por fecha de
+Nicaragua (`src/lib/temporada.ts`). Los textos están en `src/content/navidad.ts`
+y la carta del sobre en `private/publicable/navidad.json`, con el año como llave:
+cada diciembre se agrega la suya, o sale una de respaldo. **El sobre es del
+mesiversario, no de la Navidad**: se abre a la medianoche en que empieza el 24.
+Para ver otro día en desarrollo: `/?dia=2026-12-24`.
+
+**Las tareas grandes van con ODD**, un documento por función en `odd/tasks/`.
+
 ## Comandos
 
 ```bash
@@ -175,6 +184,8 @@ npm run luna:puerta      # la luna de la portada en sus seis estados
                          # (necesita npm run dev en otra terminal)
 npm run luna:ropero      # la ropita puesta, una por una y todas juntas
 npm run luna:vestir      # la pantalla del ropero en el teléfono
+npm run navidad:probar   # ¿se pone y se quita el día que toca? (y la nieve)
+npm run navidad:ver      # fotos de la Navidad, fijando la fecha (con npm run dev)
 npm run secretos:cifrar  # private/publicable/ → public/cifrado/ (corre solo por hook)
 npm run revisar          # ¿está todo cifrado y al día? (también antes de build)
 ```
