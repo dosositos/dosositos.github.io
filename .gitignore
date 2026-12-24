@@ -45,3 +45,6 @@ Thumbs.db
 
 # El caché del registro de skills. Es de la herramienta, no del regalo.
 .atl/
+
+# El índice de CodeGraph, que cada máquina arma el suyo
+.codegraph/

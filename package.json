@@ -45,6 +45,8 @@
     "luna:colado": "node scripts/juego-luna/ver-colado.mjs",
     "luna:peluche": "node scripts/juego-luna/ver-peluche.mjs",
     "luna:cuela": "node --import ./scripts/juego-luna/alias-luna.mjs scripts/juego-luna/probar-colado.mjs",
+    "navidad:probar": "node --import ./scripts/juego-luna/alias-luna.mjs scripts/navidad/probar-navidad.mjs",
+    "navidad:ver": "node scripts/navidad/ver-navidad.mjs",
     "diccionario:preparar": "node scripts/preparar-diccionario.mjs && node scripts/cifrar-contenido.mjs"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
-import { AMA_MAS, CELEBRACIONES, FECHAS, OSITA, OSITO } from '../content/config'
-import { diasQueFaltan, partesLocales } from './tiempo'
+import { AMA_MAS, CELEBRACIONES, FECHAS, OSITA, OSITO } from '../content/config.ts'
+import { diasQueFaltan, partesLocales } from './tiempo.ts'
 
 export type ClaveCelebracion = keyof typeof CELEBRACIONES
 
@@ -44,6 +44,20 @@ export function celebracionDeHoy(ahora: Date = new Date()): Celebracion | null {
 
   if (hoy.mes === OSITA.cumple.mes && hoy.dia === OSITA.cumple.dia) {
     return { clave: 'cumpleOsita', ...CELEBRACIONES.cumpleOsita, numero: 0 }
+  }
+
+  // Nochebuena cae siempre en 24: se celebran las dos cosas en la misma línea
+  if (hoy.mes === 12 && hoy.dia === 24) {
+    const meses = (hoy.anio - novios.anio) * 12 + (hoy.mes - novios.mes)
+    return { clave: 'nochebuena', ...CELEBRACIONES.nochebuena, numero: meses }
+  }
+
+  if (hoy.mes === 12 && hoy.dia === 25) {
+    return { clave: 'navidad', ...CELEBRACIONES.navidad, numero: 0 }
+  }
+
+  if (hoy.mes === 1 && hoy.dia === 1) {
+    return { clave: 'anioNuevo', ...CELEBRACIONES.anioNuevo, numero: 0 }
   }
 
   // Mesiversario: cualquier día 24 que no sea uno de los de arriba

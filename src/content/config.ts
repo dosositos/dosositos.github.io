@@ -75,6 +75,21 @@ export const CELEBRACIONES = {
     mensaje: 'Ya perdí la cuenta de las veces que me has salvado el día.',
     flor: 'rosa-pastel',
   },
+  nochebuena: {
+    titulo: '¡Feliz mes y feliz Nochebuena, osita!',
+    mensaje: 'Hoy cumplimos otro mes, y además es 24 de diciembre.',
+    flor: 'rosa-roja',
+  },
+  navidad: {
+    titulo: '¡Feliz Navidad, osita!',
+    mensaje: 'El sobre de ayer sigue abierto.',
+    flor: 'cipres',
+  },
+  anioNuevo: {
+    titulo: '¡Feliz año, osita!',
+    mensaje: 'Otro año de anotar cosas en la madriguera.',
+    flor: 'girasol',
+  },
   cumpleOsito: {
     titulo: '¡Feliz cumpleaños, osito!',
     mensaje: 'El 8 de octubre el mundo ganó al mejor.',

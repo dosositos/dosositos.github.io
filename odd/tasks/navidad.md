@@ -1,0 +1,53 @@
+# Navidad en la madriguera
+
+**Rama:** `feat/navidad` · **Espejo en Engram:** `odd/navidad/tasks`
+
+## Objetivo
+Que del 1 de diciembre al 15 de enero la web entera se ponga navideña sola, y
+que el 24 el centro sea el mesiversario (dos años y un mes en 2026).
+
+## Por qué
+El 24 de diciembre es Nochebuena y también el 24 de cada mes. La web se ve
+sobre todo en el teléfono de ella (Android).
+
+## Alcance
+- Temporada automática por fecha de Nicaragua, sin tocar nada al empezar ni al terminar.
+- Nieve que cae, se acumula encima de las tarjetas y se barre con dedo o mouse.
+- Árbol que se enciende al tocarlo, dos ositos debajo, regalos con las fotos de
+  la Navidad de 2025, Santa con sus renos, duendes, gnomo, muñeco de nieve.
+- Sobre sellado hasta el 24, con la carta cifrada.
+- Jardín: una flor por cada mes de novios, y un capullo para el que viene.
+- Las tres fotos quedan también, para siempre, en la línea del tiempo.
+
+## Fuera
+- El juego de la luna no se toca. Nada de PWA. Sin sonido.
+- Subir a `main`: lo decide Armando.
+
+## Restricciones
+Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
+`prefers-reduced-motion`. Móvil primero. Sin dependencias nuevas.
+
+## Modo de trabajo
+- TDD: apagado (no hay corredor de pruebas configurado). Comprobación con
+  `navidad:probar` (lógica), `navidad:ver` (pantalla), `typecheck`, `revisar`, `build`.
+- RDD: apagado globalmente por el usuario. No se hacen revisiones con recibo.
+- Entrega: `exception-ok`. Pronóstico de unas 1.800 líneas. Este repositorio no
+  usa pull requests, publica con push a `main`, así que se parte en commits.
+
+## Tareas
+- [x] **T1** Temporada y fechas (`src/lib/temporada.ts`, arreglo del 24). Ruta: directa.
+- [ ] **T2** Nieve que se acumula y se barre. Ruta: escritor delegado (2+ archivos).
+- [ ] **T3** Escena del árbol, fotos, adornos y paisaje por página. Ruta: escritor delegado.
+- [ ] **T4** Sobre, carta cifrada y jardín de los meses. Ruta: escritor delegado.
+- [ ] **T5** Repaso de textos, pruebas en pantalla de teléfono y computadora, documentación.
+
+## Criterios de aceptación
+1. 30 nov y 16 ene: la web se ve como siempre. 1 dic a 15 ene: navideña.
+2. El 23 el sobre está sellado y el 24 a las 00:00 de Nicaragua se abre, sin recargar.
+3. El 24 de diciembre de 2026 dice «2 años y 1 mes» y el jardín tiene 25 flores.
+4. Barrer quita nieve de verdad y vuelve a acumularse hasta un tope.
+5. Sin barra de desplazamiento lateral a 360 px. Sin errores en consola.
+6. `npm run revisar` y `npm run build` pasan.
+
+## Evidencia
+(se llena al cerrar cada tarea)

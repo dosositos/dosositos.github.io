@@ -132,18 +132,19 @@ export function fechaNI(anio: number, mes: number, dia: number, hora = 0): Date 
   return new Date(`${anio}-${mm}-${dd}T${hh}:00:00-06:00`)
 }
 
-/** Próxima vez que se repita ese día y mes (este año o el que viene). */
+/** Próxima vez que se repita ese día y mes, incluido hoy si es hoy. */
 export function proximoAniversario(mes: number, dia: number, desde: Date = new Date()): Date {
   const hoy = partesLocales(desde)
-  const esteAnio = fechaNI(hoy.anio, mes, dia)
-  if (esteAnio.getTime() > desde.getTime()) return esteAnio
+  // Por día y no por hora: a las 8 de la mañana del 24 la medianoche ya
+  // pasó, y comparando relojes el aniversario se iba al año siguiente.
+  if (hoy.mes < mes || (hoy.mes === mes && hoy.dia <= dia)) return fechaNI(hoy.anio, mes, dia)
   return fechaNI(hoy.anio + 1, mes, dia)
 }
 
 /** Próximo día 24 (nuestro mesiversario), incluido hoy si hoy es 24. */
 export function proximoMesiversario(dia: number, desde: Date = new Date()): Date {
   const hoy = partesLocales(desde)
-  if (hoy.dia < dia) return fechaNI(hoy.anio, hoy.mes, dia)
+  if (hoy.dia <= dia) return fechaNI(hoy.anio, hoy.mes, dia)
   const mesQueViene = hoy.mes === 12 ? 1 : hoy.mes + 1
   const anio = hoy.mes === 12 ? hoy.anio + 1 : hoy.anio
   return fechaNI(anio, mesQueViene, Math.min(dia, diasEnMes(anio, mesQueViene)))
