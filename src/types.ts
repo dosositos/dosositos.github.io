@@ -120,6 +120,8 @@ export interface Momento {
   privado?: boolean
   /** Los que salen más grandes en la línea del tiempo. */
   destacado?: boolean
+  /** Trae la caja del regalo adentro. Solo hay uno. */
+  regalo?: boolean
   /** Emoji o icono que marca el punto en la línea. */
   icono?: string
 }

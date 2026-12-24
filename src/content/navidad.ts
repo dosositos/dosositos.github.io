@@ -50,7 +50,7 @@ export type Vecino = 'reno' | 'muneco' | 'duende' | 'gnomo' | 'galleta' | 'santa
 
 export const VECINOS: Record<string, { quien: Vecino; frase: string }> = {
   '/': { quien: 'reno', frase: 'yo jalo el trineo y el crédito se lo lleva otro' },
-  '/linea-del-tiempo': { quien: 'muneco', frase: 'en Managua yo duro como cuatro minutos' },
+  '/linea-del-tiempo': { quien: 'muneco', frase: 'no me abracés mucho que me derrito' },
   '/juego': { quien: 'duende', frase: 'yo sé quién dijo todas, pero no te voy a decir' },
   '/diccionario': { quien: 'gnomo', frase: 'me trajeron de al lado de tu arbolito' },
   '/frasco': { quien: 'galleta', frase: 'a mí no me metás en ningún frasco' },
@@ -95,17 +95,15 @@ export const CARTA_DE_RESPALDO: CartaDelMes = {
   titulo: 'otro 24 con vos',
   parrafos: [
     'Hoy cumplimos {meses}.',
-    'Cada mes tiene su flor en el jardín de abajo. La última de la fila es la de hoy, y el capullo de al lado es el mes que viene.',
+    'Abajo te dejé un jardín con 24 flores, una por cada uno de los primeros 24 que cumplimos.',
   ],
   cierre: 'Feliz mes, osita.',
   firma: '— tu osito',
 }
 
 export const JARDIN = {
-  titulo: 'el jardín de los meses',
-  explicacion: 'una flor por cada 24 desde que dijiste que sí',
+  titulo: 'el jardín de los 24',
+  explicacion: '24 flores, una por cada 24 que cumplimos',
   invitacion: 'tocá una para ver cuál es',
   primera: 'la primera',
-  laDeAhora: 'la más nueva',
-  capullo: 'este se abre el',
 } as const

@@ -13,6 +13,44 @@ const DIBUJO: Record<Vecino, () => React.ReactNode> = {
   santa: () => <Santa />,
 }
 
+/** Los pinos de la loma. En la pantalla ancha hay más, no más grandes. */
+const PINOS: { x: number; y: number; escala: number; solo?: string }[] = [
+  { x: 9, y: 128, escala: 1.05 },
+  { x: 22, y: 140, escala: 0.7 },
+  { x: 79, y: 138, escala: 0.75 },
+  { x: 92, y: 126, escala: 1.15 },
+  { x: 3, y: 134, escala: 0.8, solo: 'hidden md:block' },
+  { x: 15, y: 142, escala: 0.85, solo: 'hidden md:block' },
+  { x: 31, y: 132, escala: 0.95, solo: 'hidden md:block' },
+  { x: 68, y: 132, escala: 0.9, solo: 'hidden md:block' },
+  { x: 86, y: 134, escala: 0.8, solo: 'hidden md:block' },
+  { x: 38, y: 134, escala: 0.65, solo: 'hidden lg:block' },
+  { x: 62, y: 136, escala: 0.7, solo: 'hidden lg:block' },
+  { x: 97, y: 134, escala: 0.75, solo: 'hidden lg:block' },
+]
+
+/** Una loma de lado a lado. Abajo se deshace en la noche, donde va la firma. */
+function Loma({ alto, id, trazo, colores }: { alto: string; id: string; trazo: string; colores: [string, string] }) {
+  const cima = trazo.match(/V(\d+)/)![1]
+  return (
+    <svg
+      viewBox={`0 0 1000 ${cima}`}
+      preserveAspectRatio="none"
+      aria-hidden
+      className={`absolute bottom-0 w-full ${alto}`}
+      style={{ maskImage: 'linear-gradient(to bottom, #000 45%, transparent)' }}
+    >
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={colores[0]} />
+          <stop offset="100%" stopColor={colores[1]} />
+        </linearGradient>
+      </defs>
+      <path d={trazo} fill={`url(#${id})`} />
+    </svg>
+  )
+}
+
 /** La loma donde termina cada página, con alguien distinto parado ahí. */
 export function PaisajeNevado() {
   const { pathname } = useLocation()
@@ -29,27 +67,26 @@ export function PaisajeNevado() {
 
   return (
     <div className="pointer-events-none relative h-60 w-full overflow-x-clip">
-      <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden className="absolute bottom-0 h-44 w-full">
+      <svg width="0" height="0" aria-hidden className="absolute">
         <Tintas />
-        <defs>
-          <linearGradient id="nv-suelo" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f5f9ff" />
-            <stop offset="40%" stopColor="#dbe6f4" />
-            <stop offset="72%" stopColor="#c0d1e6" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#b3c6de" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id="nv-suelo-atras" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8ba4c2" />
-            <stop offset="100%" stopColor="#8ba4c2" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
-        <Pino x={36} y={92} escala={0.95} tono="#143a29" />
-        <Pino x={84} y={84} escala={0.66} tono="#143a29" />
-        <Pino x={318} y={82} escala={0.7} tono="#143a29" />
-        <Pino x={368} y={92} escala={1.05} tono="#143a29" />
-        <path d="M-200,86C-60,60 60,84 160,78C270,70 420,72 600,90V170H-200Z" fill="url(#nv-suelo-atras)" />
-        <path d="M-200,112C-60,92 70,88 200,94C330,100 440,90 600,108V170H-200Z" fill="url(#nv-suelo)" />
       </svg>
+
+      {/* Las lomas se estiran a lo ancho y el alto queda en píxeles. Antes el
+          dibujo entero crecía con la pantalla, y en la computadora se
+          recortaba hasta quedar una franja gris de lado a lado. */}
+      <Loma alto="h-[11.5rem]" id="nv-suelo-atras" trazo="M0,34C120,4 260,6 420,26C590,46 760,2 1000,30V184H0Z" colores={['#8ba4c2', '#6f8aa9']} />
+      {PINOS.map((p) => (
+        <svg
+          key={p.x}
+          viewBox="-40 -86 80 92"
+          aria-hidden
+          className={`absolute w-20 -translate-x-1/2 overflow-visible ${p.solo ?? ''}`}
+          style={{ left: `${p.x}%`, bottom: p.y }}
+        >
+          <Pino x={0} y={0} escala={p.escala} tono="#143a29" />
+        </svg>
+      ))}
+      <Loma alto="h-[8.6rem]" id="nv-suelo" trazo="M0,46C160,10 300,30 470,18C640,6 820,50 1000,22V138H0Z" colores={['#f5f9ff', '#c9d8ea']} />
 
       <div className="absolute bottom-[4.2rem] left-1/2 h-36 w-36 -translate-x-1/2">
         <motion.button

@@ -9,11 +9,11 @@
 /** Lo que mide de ancho cada columna, en píxeles. */
 export const PASO = 3
 /** Lo más alto que llega la nieve. Más arriba tapa lo que hay encima. */
-export const TOPE = 17
+export const TOPE = 11
 /** Cuánta diferencia aguanta entre dos columnas antes de derrumbarse. */
 const PENDIENTE = 2.6
-/** Con cuánta nieve empieza una tarjeta: ya venía nevando. */
-const AL_EMPEZAR = 0.62
+/** Con cuánta nieve empieza una tarjeta: una capa fina, recién empezó. */
+const AL_EMPEZAR = 0.16
 
 const suave = (t: number) => {
   const x = Math.min(1, Math.max(0, t))
@@ -22,6 +22,7 @@ const suave = (t: number) => {
 
 export class Manto {
   readonly ancho: number
+  readonly semilla: number
   readonly columnas: number
   /** Cuánta nieve hay en cada columna. */
   readonly alturas: Float32Array
@@ -32,13 +33,14 @@ export class Manto {
 
   constructor(ancho: number, radio: number, semilla = 1) {
     this.ancho = ancho
+    this.semilla = semilla
     this.columnas = Math.max(2, Math.ceil(ancho / PASO) + 1)
     this.alturas = new Float32Array(this.columnas)
     this.topes = new Float32Array(this.columnas)
     this.base = new Float32Array(this.columnas)
 
     const r = Math.min(Math.max(0, radio), ancho / 2)
-    // En lo angosto cabe menos: una pastilla con 17 px encima parece un hongo.
+    // En lo angosto cabe menos: una pastilla con 11 px encima parece un hongo.
     const alto = TOPE * Math.min(1, 0.45 + ancho / 420)
     for (let i = 0; i < this.columnas; i++) {
       const x = Math.min(ancho, i * PASO)
@@ -50,6 +52,15 @@ export class Manto {
         0.1 * Math.sin(x * 0.057 + semilla * 4.1)
       this.topes[i] = alto * lomas * suave(orilla / Math.max(12, r * 1.1))
       this.alturas[i] = this.topes[i] * AL_EMPEZAR
+    }
+  }
+
+  /** Sigue con la nieve que traía otra tarjeta, esté barrida o llena. */
+  heredar(otro: Manto) {
+    for (let i = 0; i < this.columnas; i++) {
+      const j = Math.round((i / (this.columnas - 1)) * (otro.columnas - 1))
+      const lleno = otro.topes[j] > 0 ? otro.alturas[j] / otro.topes[j] : 0
+      this.alturas[i] = this.topes[i] * Math.min(1, lleno)
     }
   }
 

@@ -90,6 +90,12 @@ si(m.alturas.every((h, i) => h <= m.topes[i] + 0.01), 'nunca pasa del tope de su
 si(Math.max(...m.alturas) <= TOPE, 'ni del tope de todos')
 si(m.total() > alEmpezar, 'y con el rato vuelve a llenarse')
 
+const otra = new Manto(340, 16, m.semilla)
+m.barrer(170, 40)
+otra.heredar(m)
+si(Math.abs(otra.total() - m.total()) < 0.1, 'la tarjeta que reemplaza a otra trae su misma nieve')
+si(otra.en(170).altura < 0.01, 'con el hueco donde estaba')
+
 const pastilla = new Manto(200, 100)
 si(pastilla.base.every(Number.isFinite), 'una pastilla no da números imposibles')
 console.log(`  ✓ ${hechas} comprobaciones de la nieve`)

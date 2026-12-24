@@ -152,6 +152,72 @@ const PASADAS = {
     await pag.context().close()
   },
 
+  /** Barrer un año y pasar al otro: es la misma tarjeta, tiene que seguir barrida. */
+  async cambio() {
+    const pag = await abrir({ fecha: '2026-12-24T10:00', nombre: 'cambio' })
+    const seccion = pag.getByLabel('Un día como hoy')
+    const tarjeta = seccion.locator('section.papel')
+    await tarjeta.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 300, behavior: 'instant' }))
+    await pag.waitForTimeout(3000)
+    const nieve = () => tarjeta.evaluate((el) => window.__nevada.cuantaHayEn(el))
+    const entera = await nieve()
+    const caja = await tarjeta.boundingBox()
+    for (const _ of [1, 2]) await deslizar(pag, caja.x + 2, caja.y - 1, caja.x + caja.width - 2)
+    const barrida = await nieve()
+    await foto(pag, 'cambio-1-barrida')
+    // Se mide en cada cuadro: un destello de una décima también cuenta.
+    const medidas = await seccion.evaluate((sec) => new Promise((listo) => {
+      const vistas = []
+      sec.querySelector('button[aria-pressed=false]').click()
+      const desde = performance.now()
+      const mirar = () => {
+        vistas.push(window.__nevada.cuantaHayEn(sec.querySelector('section.papel')))
+        if (performance.now() - desde < 1500) requestAnimationFrame(mirar)
+        else listo(vistas)
+      }
+      requestAnimationFrame(mirar)
+    }))
+    await foto(pag, 'cambio-2-otro-anio')
+    const tope = Math.max(...medidas)
+    const pelados = medidas.filter((n) => n < 0).length
+    console.log(`    entera ${entera.toFixed(0)} → barrida ${barrida.toFixed(0)} → al cambiar de año, máximo ${tope.toFixed(0)}, ${pelados} cuadros sin nieve propia`)
+    if (tope > barrida + entera * 0.25) quejas.push('cambio: la nieve se regeneró al cambiar de año')
+    if (pelados > 2) quejas.push(`cambio: ${pelados} cuadros sin manto`)
+    await pag.context().close()
+  },
+
+  /** El final de cada página en los tres anchos, que es donde se rompió una vez. */
+  async pies() {
+    const rutas = ['/', '/linea-del-tiempo', '/juego', '/diccionario', '/frasco', '/playlist', '/estadisticas', '/momento/dos-anios']
+    await Promise.all([[360, 780], [1366, 768], [1920, 940]].map(async ([ancho, alto]) => {
+      for (const ruta of rutas) {
+        const nombre = `pie-${ancho}${ruta === '/' ? '-portada' : ruta.replaceAll('/', '-')}`
+        const pag = await abrir({ fecha: '2026-12-24T10:00', ruta, nombre, ancho, alto })
+        await sinBaile(pag, nombre)
+        await pag.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+        await pag.waitForTimeout(900)
+        await foto(pag, nombre)
+        await pag.context().close()
+      }
+    }))
+  },
+
+  /** La caja de agosto, ya guardada en su momento. */
+  async regalo() {
+    const pag = await abrir({ fecha: '2026-12-24T10:00', ruta: '/momento/dos-anios', nombre: 'regalo' })
+    await foto(pag, 'regalo-1', { fullPage: true })
+    await pag.getByLabel('Abrir el regalo').click()
+    await pag.waitForTimeout(4500)
+    await foto(pag, 'regalo-2-carta')
+    if (!(await pag.getByRole('link', { name: 'abrilo' }).count())) quejas.push('regalo: no salió el botón del video')
+    await pag.context().close()
+    for (const dia of ['2026-12-24', '2027-02-10']) {
+      const casa = await abrir({ fecha: `${dia}T10:00`, nombre: `sin-regalo-${dia}` })
+      if (await casa.getByLabel('Abrir el regalo', { exact: true }).count()) quejas.push(`regalo: sigue en la portada el ${dia}`)
+      await casa.context().close()
+    }
+  },
+
   async escena() {
     const pag = await abrir({ fecha: '2026-12-23T10:00', nombre: 'escena' })
     const escena = pag.getByLabel('El arbolito de Navidad')
@@ -204,8 +270,6 @@ const PASADAS = {
     await antes.clock.setFixedTime(new Date('2026-12-24T00:00:02-06:00'))
     await antes.getByRole('button', { name: 'rompé el sello' }).waitFor({ timeout: 5000 })
     await antes.waitForTimeout(21_000)
-    const portada = await antes.locator('main').innerText()
-    if (!portada.includes('25 flores')) quejas.push('sobre: a medianoche el jardín no llegó a 25')
     const boton = antes.getByRole('button', { name: 'rompé el sello' })
     await boton.scrollIntoViewIfNeeded()
     await antes.waitForTimeout(500)
@@ -228,11 +292,11 @@ const PASADAS = {
     await foto(antes, 'sobre-6-carta-final')
     await antes.getByRole('button', { name: 'ver el jardín' }).click()
     await antes.waitForTimeout(5200)
-    await antes.getByLabel('La flor del mes 25').click()
+    await antes.getByLabel('La flor del mes 24').click()
     await antes.waitForTimeout(600)
     await foto(antes, 'jardin')
     const flores = await antes.getByLabel(/^La flor del mes/).count()
-    if (flores !== 25) quejas.push(`jardín: hay ${flores} flores y tocan 25`)
+    if (flores !== 24) quejas.push(`jardín: hay ${flores} flores y tocan 24`)
     const lados = await antes.getByLabel('La flor del mes 7').boundingBox()
     if (lados.width < 44 || lados.height < 44) quejas.push('jardín: las flores son muy chiquitas para el dedo')
     // Escape cierra y el foco vuelve al sobre

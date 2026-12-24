@@ -5,10 +5,8 @@ import { LunaDePortada } from '@/componentes/LunaDePortada'
 // El oso blanco está guardado por ahora, ver más abajo.
 // import { OrigenDelApodo } from '@/componentes/OrigenDelApodo'
 import { QuienAmaMas } from '@/componentes/QuienAmaMas'
-import { Regalo } from '@/componentes/Regalo'
 import { UnDiaComoHoy } from '@/componentes/UnDiaComoHoy'
 import { FECHAS, OSITA, OSITO } from '@/content/config'
-import { REGALO } from '@/content/regalo'
 import { celebracionDeHoy } from '@/lib/celebraciones'
 import { esNochebuena } from '@/lib/temporada'
 import { diasQueFaltan, proximoAniversario, proximoMesiversario } from '@/lib/tiempo'
@@ -48,15 +46,7 @@ export function Portada() {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-16 px-5 pb-24 pt-16 sm:gap-20 sm:pt-24">
-      {/* ── El regalo ────────────────────────────────────────────
-          Va antes que el título a propósito: es lo primero que tiene
-          que ver al pasar la puerta. Mientras esté activo, él se
-          encarga de anunciar la celebración del día; por eso el
-          cartelito de abajo se calla, para no decirlo dos veces.
-
-          En Navidad le deja el lugar al arbolito y baja, sin irse: es el
-          regalo de agosto, y en diciembre manda diciembre. */}
-      {navidad ? <SantaCruzando /> : <Regalo />}
+      {navidad && <SantaCruzando />}
 
       {/* ── La luna ──────────────────────────────────────────────
           Un pedazo de cielo sobre el título, pegada a la esquina
@@ -99,7 +89,7 @@ export function Portada() {
       {/* ── Encabezado ───────────────────────────────────────── */}
       <header className="text-center">
 
-        {celebracion && (navidad || !REGALO.activo) && (
+        {celebracion && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -190,8 +180,6 @@ export function Portada() {
 
       {/* ── Un día como hoy ──────────────────────────────────── */}
       <UnDiaComoHoy />
-
-      {navidad && <Regalo sinAnuncio />}
 
       {/* ── Accesos a las secciones ──────────────────────────── */}
       <nav className="grid w-full gap-4 sm:grid-cols-2">

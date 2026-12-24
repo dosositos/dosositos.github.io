@@ -2,19 +2,18 @@ import { useInView } from 'motion/react'
 import { useRef, useState, type ReactNode } from 'react'
 import { FECHAS } from '@/content/config'
 import { JARDIN } from '@/content/navidad'
-import { frasearMeses, mesesDeNovios } from '@/lib/temporada'
+import { frasearMeses } from '@/lib/temporada'
 import { fechaLarga, fechaNI, partesLocales } from '@/lib/tiempo'
-import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 /**
- * Un jardín en la nieve: una flor por cada mes de novios.
+ * Un jardín en la nieve con veinticuatro flores.
  *
- * No hay nada que mantener. Las flores salen de contar los 24 que han pasado,
- * así que el próximo aparece una más sola, y el capullo del final siempre es
- * el mes que viene. Son las de siempre: las de lego y las de los ramos.
+ * Son los primeros veinticuatro 24 de novios, del 24 de diciembre de 2024 al
+ * 24 de noviembre de 2026. No crece ni se queda corto: el número es el de
+ * ellos, y con las veinticuatro ya está completo. Las flores son las de
+ * siempre, las de lego y las de los ramos.
  */
-
-/** De a seis: así, cada 24 de diciembre, el capullo queda al lado de la última. */
+const CUANTAS = 24
 const POR_FILA = 6
 
 type Clase = 'girasol' | 'rosa' | 'tulipan' | 'hibisco' | 'margarita'
@@ -96,34 +95,21 @@ function Cabeza({ clase, color, sombra }: { clase: Clase; color: string; sombra:
   }
 }
 
-/** Una mata entera: tallo, hojas, flor y el montoncito de nieve del pie. */
-function Mata({ i, nueva }: { i: number; nueva: boolean }) {
+/** Una mata entera. Las que cumplen año salen más grandes y con luz. */
+function Mata({ i, deAnio }: { i: number; deAnio: boolean }) {
   const semilla = SIEMBRA[i % SIEMBRA.length]
   // Que no parezcan soldados: cada una con su alto y su inclinación.
   const alto = 40 + ((i * 7) % 5) * 3.4
   const ladeo = (((i * 5) % 7) - 3) * 1.5
   return (
     <svg viewBox="-32 -84 64 92" aria-hidden className="h-full w-full overflow-visible">
-      {nueva && <circle cx={ladeo} cy={-alto - 4} r="30" fill="url(#nv-flor-nueva)" />}
+      {deAnio && <circle cx={ladeo} cy={-alto - 4} r="30" fill="url(#nv-flor-nueva)" />}
       <path d={`M0,2C${-ladeo},${-alto * 0.35} ${ladeo},${-alto * 0.6} ${ladeo},${-alto}`} fill="none" stroke="#4e7f5e" strokeWidth="3" strokeLinecap="round" />
       <path d={`M0,-9C-9,-12 -16,-20 -15,-27C-7,-26 -1,-19 0,-9Z`} fill="#5d9470" />
       <path d={`M0,-15C8,-17 14,-24 14,-31C6,-30 1,-24 0,-15Z`} fill="#47765a" />
-      <g transform={`translate(${ladeo} ${-alto - 5}) rotate(${ladeo * 2}) scale(${nueva ? 1.18 : 1})`}>
+      <g transform={`translate(${ladeo} ${-alto - 5}) rotate(${ladeo * 2}) scale(${deAnio ? 1.18 : 1})`}>
         <Cabeza {...semilla} />
       </g>
-      <path d="M-19,5C-16,-4 -7,-6 0,-5C8,-7 16,-3 19,5Z" fill="#fff" />
-    </svg>
-  )
-}
-
-function Capullo() {
-  return (
-    <svg viewBox="-32 -84 64 92" aria-hidden className="h-full w-full overflow-visible">
-      <path d="M0,2C2,-10 -2,-20 1,-31" fill="none" stroke="#4e7f5e" strokeWidth="3" strokeLinecap="round" />
-      <path d="M0,-8C-8,-10 -14,-17 -13,-23C-6,-22 -1,-16 0,-8Z" fill="#5d9470" />
-      <path d="M1,-51C8,-44 8,-35 1,-31C-6,-35 -6,-44 1,-51Z" fill="#f3b9c8" />
-      <path d="M1,-28C-8,-31 -8,-41 -4,-45C-3,-39 -1,-36 1,-35C3,-36 5,-39 6,-45C10,-41 10,-31 1,-28Z" fill="#5d9470" />
-      <path d="M-5,-50C-2,-54 4,-54 7,-50C4,-51 -2,-51 -5,-50Z" fill="#fff" />
       <path d="M-19,5C-16,-4 -7,-6 0,-5C8,-7 16,-3 19,5Z" fill="#fff" />
     </svg>
   )
@@ -137,22 +123,17 @@ function fechaDelMes(n: number): Date {
 }
 
 export function JardinDeMeses() {
-  const { ahora } = useTemporada()
-  const meses = mesesDeNovios(ahora)
   const caja = useRef<HTMLDivElement>(null)
   const brota = useInView(caja, { once: true, margin: '-80px 0px' })
   const [tocada, setTocada] = useState<number | null>(null)
 
-  // Las flores y, al final, el capullo del mes que viene.
-  const matas = Array.from({ length: meses + 1 }, (_, i) => i + 1)
-  const filas = Array.from({ length: Math.ceil(matas.length / POR_FILA) }, (_, f) => matas.slice(f * POR_FILA, (f + 1) * POR_FILA))
+  const matas = Array.from({ length: CUANTAS }, (_, i) => i + 1)
+  const filas = Array.from({ length: CUANTAS / POR_FILA }, (_, f) => matas.slice(f * POR_FILA, (f + 1) * POR_FILA))
 
   const letrero = () => {
-    if (tocada === null) return { arriba: `${meses} ${meses === 1 ? 'flor' : 'flores'}`, abajo: JARDIN.invitacion }
+    if (tocada === null) return { arriba: `${CUANTAS} flores`, abajo: JARDIN.invitacion }
     const fecha = fechaLarga(fechaDelMes(tocada))
-    if (tocada > meses) return { arriba: 'un capullo', abajo: `${JARDIN.capullo} ${fecha}` }
-    const seña = tocada === 1 ? JARDIN.primera : tocada === meses ? JARDIN.laDeAhora : null
-    return { arriba: frasearMeses(tocada), abajo: seña ? `${fecha}, ${seña}` : fecha }
+    return { arriba: frasearMeses(tocada), abajo: tocada === 1 ? `${fecha}, ${JARDIN.primera}` : fecha }
   }
   const { arriba, abajo } = letrero()
 
@@ -194,21 +175,20 @@ export function JardinDeMeses() {
               }}
             />
             {fila.map((n) => {
-              const capullo = n > meses
               return (
                 <button
                   key={n}
                   type="button"
                   onClick={() => setTocada(n === tocada ? null : n)}
                   aria-pressed={n === tocada}
-                  aria-label={capullo ? 'El capullo del mes que viene' : `La flor del mes ${n}`}
+                  aria-label={`La flor del mes ${n}`}
                   className="relative h-[5.6rem] w-1/6 max-w-[5rem] cursor-pointer transition-transform duration-300 ease-rebote aria-pressed:-translate-y-2 aria-pressed:scale-110"
                 >
                   <span
                     className={`block h-full w-full origin-[50%_92%] ${brota ? 'anima-brotar' : 'opacity-0'}`}
                     style={{ animationDelay: `${0.15 + n * 0.075}s` }}
                   >
-                    {capullo ? <Capullo /> : <Mata i={n - 1} nueva={n === meses} />}
+                    <Mata i={n - 1} deAnio={n % 12 === 0} />
                   </span>
                 </button>
               )

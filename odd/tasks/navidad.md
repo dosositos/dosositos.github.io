@@ -44,7 +44,7 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 ## Criterios de aceptación
 1. 30 nov y 16 ene: la web se ve como siempre. 1 dic a 15 ene: navideña.
 2. El 23 el sobre está sellado y el 24 a las 00:00 de Nicaragua se abre, sin recargar.
-3. El 24 de diciembre de 2026 dice «2 años y 1 mes» y el jardín tiene 25 flores.
+3. El 24 de diciembre de 2026 dice «2 años y 1 mes» y el jardín tiene 24 flores.
 4. Barrer quita nieve de verdad y vuelve a acumularse hasta un tope.
 5. Sin barra de desplazamiento lateral a 360 px. Sin errores en consola.
 6. `npm run revisar` y `npm run build` pasan.
@@ -60,3 +60,11 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 
 ## Siguiente paso
 Armando aprueba la carta y decide si se publica.
+
+## Correcciones de Armando (23 dic, noche)
+Ruta: directa, son ajustes de lo ya entendido en T2, T3 y T4.
+- [x] **T2** Nieve fina al entrar, y su tope es lo que antes era el arranque. Una tarjeta que reemplaza a otra hereda su nieve: barrida 7 de 180, y al cambiar de año sigue barrida, medido cuadro por cuadro.
+- [x] **T3** El paisaje del pie se recortaba en pantallas anchas. Rehecho con alto fijo. `navidad:ver pies` mira el final de ocho páginas a 360, 1366 y 1920 px.
+- [x] **T3** El regalo de agosto salió de la portada y vive en el momento `dos-anios`.
+- [x] **T4** Jardín cerrado en 24 flores, sin capullo (cambia el criterio 3: 24 y no 25).
+- [x] **T4** Carta reescrita con sus indicaciones. Pendiente su visto bueno.

@@ -1,7 +1,8 @@
 /**
  * ╔══════════════════════════════════════════════════════════════╗
  * ║  EL REGALO                                                    ║
- * ║  La caja que se ve al entrar, antes que nada. Se toca, se      ║
+ * ║  La caja del 24 de agosto de 2026. Fue la portada ese día y    ║
+ * ║  ahora vive en la línea del tiempo. Se toca, se                ║
  * ║  abre, inunda la pantalla de luz y adentro está el video.      ║
  * ║                                                               ║
  * ║  Todo lo de aquí es texto: cambialo sin miedo.                 ║
@@ -17,14 +18,10 @@
  * ║  ponerlo: abrí ese archivo, pegalo, guardá. El cifrado corre   ║
  * ║  solo (el hook) y en el mismo commit va public/cifrado/.       ║
  * ║                                                               ║
- * ║  Para apagar el regalo cuando ya pasó el día: activo: false.   ║
  * ╚══════════════════════════════════════════════════════════════╝
  */
 
 export const REGALO = {
-  /** En false, la portada arranca como siempre y la caja no aparece. */
-  activo: true,
-
   /** La etiqueta colgada del moño, escrita a mano. */
   etiqueta: 'para mi osita',
 

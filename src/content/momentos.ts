@@ -352,4 +352,16 @@ export const momentos: Momento[] = [
     icono: '🌷',
     borrador: true,
   },
+  {
+    id: 'dos-anios',
+    fecha: '2026-08-24',
+    titulo: 'Dos años de conocernos',
+    resumen: 'El día que te di esta madriguera, con una caja en la entrada y un video adentro.',
+    relato:
+      'Cumplíamos dos años de habernos conocido y ese día abriste esta página por primera vez. Lo primero que había era una caja. Se tocaba, temblaba, y de adentro salía una carta con un video. La caja sigue aquí, por si la querés abrir otra vez.',
+    flor: 'girasol',
+    destacado: true,
+    icono: '🎁',
+    regalo: true,
+  },
 ]

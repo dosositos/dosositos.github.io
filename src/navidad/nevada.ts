@@ -20,6 +20,17 @@ const SUPERFICIES = '.papel, [data-nieve]'
 const AIRE = TOPE + 5
 const LABIO = 9
 const MS_ENTRE_BUSQUEDAS = 400
+/** Cuánto se guarda la nieve de una tarjeta que se fue, por si llega su reemplazo. */
+const MS_DE_ESPERA = 2500
+
+/** La nieve de una tarjeta que React quitó, y dónde estaba en la página. */
+interface Huerfano {
+  manto: Manto
+  x: number
+  y: number
+  ancho: number
+  hasta: number
+}
 
 interface Superficie {
   el: HTMLElement
@@ -37,6 +48,9 @@ interface Superficie {
   visible: boolean
   sucia: boolean
   puesto: string
+  /** El último sitio en la página, que no cambia al rodar. */
+  px: number
+  py: number
 }
 
 interface Copo {
@@ -100,6 +114,8 @@ function dibujarCopo(capa: 0 | 1 | 2): HTMLCanvasElement {
 class Nevada {
   private capa: HTMLElement | null = null
   private superficies = new Map<HTMLElement, Superficie>()
+  private huerfanos: Huerfano[] = []
+  private vigia: MutationObserver | null = null
   private lienzo: HTMLCanvasElement | null = null
   private g: CanvasRenderingContext2D | null = null
   private sprites: HTMLCanvasElement[] = []
@@ -174,6 +190,12 @@ class Nevada {
     this.vaciar()
     this.capa = capa
     this.ultimaBusqueda = 0
+    // Si React cambia una tarjeta por otra, se busca en el mismo cuadro: con
+    // la espera normal se alcanzaba a ver la tarjeta pelada.
+    this.vigia = new MutationObserver((cambios) => {
+      if (cambios.some((c) => c.target !== capa)) this.ultimaBusqueda = 0
+    })
+    if (capa.parentElement) this.vigia.observe(capa.parentElement, { childList: true, subtree: true })
     return () => {
       if (this.capa !== capa) return
       this.vaciar()
@@ -184,6 +206,9 @@ class Nevada {
   private vaciar() {
     for (const s of this.superficies.values()) s.lienzo.remove()
     this.superficies.clear()
+    this.huerfanos = []
+    this.vigia?.disconnect()
+    this.vigia = null
   }
 
   private arrancar() {
@@ -262,7 +287,9 @@ class Nevada {
       }
       s.lienzo.remove()
       this.superficies.delete(el)
+      this.huerfanos.push({ manto: s.manto, x: s.px, y: s.py, ancho: s.ancho, hasta: t + MS_DE_ESPERA })
     }
+    this.huerfanos = this.huerfanos.filter((h) => h.hasta > t)
     for (const el of raiz.querySelectorAll<HTMLElement>(SUPERFICIES)) {
       if (!this.superficies.has(el) && this.sirve(el, raiz)) this.agregar(el, raiz, t)
     }
@@ -280,15 +307,41 @@ class Nevada {
     lienzo.style.cssText = `position:absolute;left:0;top:0;width:${ancho}px;height:${altoLienzo}px;will-change:transform`
     lienzo.getContext('2d')!.setTransform(dpr, 0, 0, dpr, 0, 0)
     this.capa!.append(lienzo)
+    const r = el.getBoundingClientRect()
+    const marco = this.capa!.getBoundingClientRect()
+    const px = r.left - marco.left
+    const py = r.top - marco.top
+    // Para ella es la misma tarjeta, aunque para React sea otra: si barrió la
+    // de 2024, la de 2025 tiene que salir igual de barrida.
+    const antes = this.reclamar(px, py, ancho)
+    const manto = new Manto(ancho, radio, antes?.semilla ?? this.superficies.size + ancho * 0.13)
+    if (antes) manto.heredar(antes)
     const s: Superficie = {
-      el, lienzo, ancho, alto,
-      manto: new Manto(ancho, radio, this.superficies.size + ancho * 0.13),
+      el, lienzo, ancho, alto, manto, px, py,
       x: 0, y: 0, giro: 0, opacidad: 0,
       inquietaHasta: t + 2500,
       visible: false, sucia: true, puesto: '',
     }
     this.mirarAncestros(s, raiz)
     this.superficies.set(el, s)
+  }
+
+  /** La nieve de la tarjeta que estaba en ese mismo sitio hace un momento. */
+  private reclamar(x: number, y: number, ancho: number): Manto | null {
+    let mejor: Huerfano | null = null
+    let cerca = 170
+    for (const h of this.huerfanos) {
+      // Al girar el teléfono cambia el ancho y el sitio, pero sigue siendo ella.
+      if (Math.abs(h.x - x) > 40) continue
+      const lejos = Math.abs(h.y - y) + Math.abs(h.ancho - ancho) * 0.2
+      if (lejos < cerca) {
+        cerca = lejos
+        mejor = h
+      }
+    }
+    if (!mejor) return null
+    this.huerfanos.splice(this.huerfanos.indexOf(mejor), 1)
+    return mejor.manto
   }
 
   /** La nieve se funde y se inclina con su tarjeta mientras esta entra. */
@@ -312,7 +365,10 @@ class Nevada {
   }
 
   private colocar(s: Superficie, marco: DOMRect, raiz: HTMLElement, t: number) {
+    if (!s.el.isConnected) return // el próximo buscar() la despide
     const r = s.el.getBoundingClientRect()
+    s.px = r.left - marco.left
+    s.py = r.top - marco.top
     s.visible = r.bottom > -40 && r.top < this.alto + 40
     if (!s.visible) return
     if (t < s.inquietaHasta) this.mirarAncestros(s, raiz)
@@ -517,6 +573,11 @@ class Nevada {
     let suma = 0
     for (const s of this.superficies.values()) if (s.visible) suma += s.manto.total()
     return suma
+  }
+
+  /** La nieve de una sola tarjeta. También es para el arnés. */
+  cuantaHayEn(el: HTMLElement): number {
+    return this.superficies.get(el)?.manto.total() ?? -1
   }
 }
 

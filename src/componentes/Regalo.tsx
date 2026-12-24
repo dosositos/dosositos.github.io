@@ -4,14 +4,13 @@ import { CajaDeRegalo, type FaseCaja } from '@/componentes/CajaDeRegalo'
 import { FECHAS } from '@/content/config'
 import { REGALO, type SobreRegalo } from '@/content/regalo'
 import { abrirSobreUnaVez, claveRecordada } from '@/lib/cripto'
-import { celebracionDeHoy } from '@/lib/celebraciones'
 import { desglosar, frasearDesglose } from '@/lib/tiempo'
-import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 /**
  * EL REGALO DEL 24 DE AGOSTO
  *
- * Lo primero que se ve al pasar la puerta: una caja quieta en medio de
+ * Fue lo primero que vio al pasar la puerta ese día. Ahora vive en su
+ * momento de la línea del tiempo (`dos-anios`): una caja quieta en medio de
  * la pantalla. Se toca, tiembla, la tapa vuela, la luz se come toda la
  * pantalla y detrás de la luz está la carta con el botón al video.
  *
@@ -51,11 +50,10 @@ function anotarQueSeAbrio() {
   }
 }
 
-/**
- * `sinAnuncio` calla la celebración del día: en Navidad la caja baja más
- * abajo en la portada y el anuncio ya salió arriba.
- */
-export function Regalo({ sinAnuncio = false }: { sinAnuncio?: boolean }) {
+/** El día en que se lo dio. Los contadores de la carta se quedan ahí. */
+const EL_DIA = new Date('2026-08-24T12:00:00-06:00')
+
+export function Regalo() {
   const sinMovimiento = useReducedMotion() ?? false
   const [fase, setFase] = useState<Fase>(() => (yaSeAbrio() ? 'guardado' : 'cerrada'))
   const [enlace, setEnlace] = useState<SobreRegalo | null>(null)
@@ -65,10 +63,8 @@ export function Regalo({ sinAnuncio = false }: { sinAnuncio?: boolean }) {
   /** Si la abrió ahora mismo, la caja se destapa animada; si no, ya está destapada. */
   const estreno = useRef(!yaSeAbrio())
 
-  const { ahora } = useTemporada()
-  const celebracion = celebracionDeHoy(ahora)
-  const conocernos = frasearDesglose(desglosar(new Date(FECHAS.nosConocimos.fecha), ahora))
-  const novios = frasearDesglose(desglosar(new Date(FECHAS.novios.fecha), ahora))
+  const conocernos = frasearDesglose(desglosar(new Date(FECHAS.nosConocimos.fecha), EL_DIA))
+  const novios = frasearDesglose(desglosar(new Date(FECHAS.novios.fecha), EL_DIA))
 
   /* ── El enlace, descifrado antes de que le haga falta ─────────── */
   useEffect(() => {
@@ -118,8 +114,6 @@ export function Regalo({ sinAnuncio = false }: { sinAnuncio?: boolean }) {
     return () => window.removeEventListener('keydown', alTecla)
   }, [fase])
 
-  if (!REGALO.activo) return null
-
   function abrir() {
     if (fase === 'temblando' || fase === 'estallando' || fase === 'carta') return
 
@@ -161,19 +155,8 @@ export function Regalo({ sinAnuncio = false }: { sinAnuncio?: boolean }) {
 
   return (
     <>
-      {/* ═══ La caja, en la portada ═══════════════════════════════ */}
+      {/* ═══ La caja, en su momento ═══════════════════════════════ */}
       <section className="flex w-full flex-col items-center">
-        {celebracion && !sinAnuncio && (
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
-            className="fuente-mano text-center text-xl text-acento sm:text-2xl"
-          >
-            {celebracion.titulo}
-          </motion.p>
-        )}
-
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
