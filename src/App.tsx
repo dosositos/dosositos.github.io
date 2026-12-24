@@ -14,7 +14,9 @@ import { Frasco } from '@/paginas/Frasco'
 import { Juego } from '@/paginas/Juego'
 import { LineaDelTiempo } from '@/paginas/LineaDelTiempo'
 import { Momento } from '@/paginas/Momento'
+import { Guirnalda } from '@/navidad/Guirnalda'
 import { CapaDeMantos, CoposDeNieve } from '@/navidad/Nieve'
+import { PaisajeNevado } from '@/navidad/PaisajeNevado'
 import { ProveedorTemporada, useTemporada } from '@/navidad/ProveedorTemporada'
 import { esNochebuena } from '@/lib/temporada'
 import { Playlist } from '@/paginas/Playlist'
@@ -227,6 +229,8 @@ function Marco() {
           )}
         </main>
 
+        {navidad && !enLuna && <PaisajeNevado />}
+
         <footer className="px-[max(1rem,env(safe-area-inset-left))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] text-center text-xs text-texto-suave/50">
           hecho con las manos por {' '}osito{' '} para {' '}osita
         </footer>
@@ -247,7 +251,12 @@ function Ambiente() {
   const { navidad } = useTemporada()
   const { pathname } = useLocation()
   if (!navidad || pathname === '/luna') return null
-  return <CoposDeNieve />
+  return (
+    <>
+      <Guirnalda />
+      <CoposDeNieve />
+    </>
+  )
 }
 
 export default function App() {

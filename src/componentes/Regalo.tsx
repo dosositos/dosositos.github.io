@@ -51,7 +51,11 @@ function anotarQueSeAbrio() {
   }
 }
 
-export function Regalo() {
+/**
+ * `sinAnuncio` calla la celebración del día: en Navidad la caja baja más
+ * abajo en la portada y el anuncio ya salió arriba.
+ */
+export function Regalo({ sinAnuncio = false }: { sinAnuncio?: boolean }) {
   const sinMovimiento = useReducedMotion() ?? false
   const [fase, setFase] = useState<Fase>(() => (yaSeAbrio() ? 'guardado' : 'cerrada'))
   const [enlace, setEnlace] = useState<SobreRegalo | null>(null)
@@ -159,7 +163,7 @@ export function Regalo() {
     <>
       {/* ═══ La caja, en la portada ═══════════════════════════════ */}
       <section className="flex w-full flex-col items-center">
-        {celebracion && (
+        {celebracion && !sinAnuncio && (
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

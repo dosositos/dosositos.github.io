@@ -1,4 +1,5 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react'
+import { Gorrito, Tintas } from '@/navidad/piezas'
 import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 export type Tema = 'osito' | 'osita'
@@ -56,6 +57,7 @@ export function useTema() {
 /** El botoncito que cambia de modo osito a modo osita. */
 export function InterruptorTema({ className = '' }: { className?: string }) {
   const { tema, alternar } = useTema()
+  const { navidad } = useTemporada()
 
   return (
     <button
@@ -67,6 +69,13 @@ export function InterruptorTema({ className = '' }: { className?: string }) {
       <span className="text-xl transition-transform duration-500 group-hover:scale-110">
         {tema === 'osito' ? '🐻' : '🎀'}
       </span>
+      {/* En Navidad el botón también se pone su gorrito */}
+      {navidad && (
+        <svg viewBox="-22 -32 58 42" aria-hidden className="pointer-events-none absolute -right-1.5 -top-3 h-6 w-8 rotate-12">
+          <Tintas />
+          <Gorrito />
+        </svg>
+      )}
     </button>
   )
 }

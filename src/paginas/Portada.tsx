@@ -12,6 +12,8 @@ import { REGALO } from '@/content/regalo'
 import { celebracionDeHoy } from '@/lib/celebraciones'
 import { diasQueFaltan, proximoAniversario, proximoMesiversario } from '@/lib/tiempo'
 import { useTrazo } from '@/lib/trazo'
+import { EscenaNavidad } from '@/navidad/EscenaNavidad'
+import { SantaCruzando } from '@/navidad/SantaCruzando'
 import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 const SECCIONES = [
@@ -24,7 +26,7 @@ const SECCIONES = [
 ]
 
 export function Portada() {
-  const { ahora } = useTemporada()
+  const { ahora, navidad } = useTemporada()
   const celebracion = celebracionDeHoy(ahora)
   // Solo cuentan las fechas de novios: el 24 de noviembre y el 24 de cada mes.
   const proximoNovios = proximoAniversario(11, 24, ahora)
@@ -47,8 +49,11 @@ export function Portada() {
           Va antes que el título a propósito: es lo primero que tiene
           que ver al pasar la puerta. Mientras esté activo, él se
           encarga de anunciar la celebración del día; por eso el
-          cartelito de abajo se calla, para no decirlo dos veces. */}
-      <Regalo />
+          cartelito de abajo se calla, para no decirlo dos veces.
+
+          En Navidad le deja el lugar al arbolito y baja, sin irse: es el
+          regalo de agosto, y en diciembre manda diciembre. */}
+      {navidad ? <SantaCruzando /> : <Regalo />}
 
       {/* ── La luna ──────────────────────────────────────────────
           Un pedazo de cielo sobre el título, pegada a la esquina
@@ -91,7 +96,7 @@ export function Portada() {
       {/* ── Encabezado ───────────────────────────────────────── */}
       <header className="text-center">
 
-        {celebracion && !REGALO.activo && (
+        {celebracion && (navidad || !REGALO.activo) && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -129,6 +134,8 @@ export function Portada() {
           una madriguera para guardar todo lo que hemos vivido
         </motion.p>
       </header>
+
+      {navidad && <EscenaNavidad />}
 
       {/* ── El oso blanco: de dónde viene el apodo ─────────────
           Guardado, no borrado. En la portada no terminaba de quedar;
@@ -172,6 +179,8 @@ export function Portada() {
 
       {/* ── Un día como hoy ──────────────────────────────────── */}
       <UnDiaComoHoy />
+
+      {navidad && <Regalo sinAnuncio />}
 
       {/* ── Accesos a las secciones ──────────────────────────── */}
       <nav className="grid w-full gap-4 sm:grid-cols-2">

@@ -47,7 +47,11 @@ async function abrir({ fecha, ancho = 412, alto = 892, tema = 'osito', ruta = '/
     reducedMotion: quieto ? 'reduce' : 'no-preference',
   })
   const pag = await contexto.newPage()
-  pag.on('pageerror', (e) => quejas.push(`${nombre}: ${e}`))
+  pag.on('pageerror', (e) => {
+    // El reproductor de Spotify se queja solo, dentro de su marco.
+    if (String(e).includes('initSemanticMetrics')) return
+    quejas.push(`${nombre}: ${e}`)
+  })
   pag.on('console', (m) => {
     if (m.type() !== 'error') return
     // El navegador pide un favicon que la web nunca tuvo. No es de aquí.
@@ -148,6 +152,41 @@ const PASADAS = {
     await pag.context().close()
   },
 
+  async escena() {
+    const pag = await abrir({ fecha: '2026-12-23T10:00', nombre: 'escena' })
+    const escena = pag.getByLabel('El arbolito de Navidad')
+    await escena.scrollIntoViewIfNeeded()
+    await escena.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 60, behavior: 'instant' }))
+    await pag.waitForTimeout(1500)
+    await foto(pag, 'escena-1-apagado')
+    await pag.getByLabel('Encender el arbolito').click()
+    await pag.waitForTimeout(1000)
+    await foto(pag, 'escena-2-encendiendo')
+    await pag.waitForTimeout(2600)
+    await foto(pag, 'escena-3-encendido')
+    for (const n of [1, 2, 3]) {
+      await pag.getByLabel(`Abrir el regalo ${n} de 3`).click()
+      await pag.locator('[role=dialog] img').waitFor()
+      await pag.waitForTimeout(1300)
+      await foto(pag, `escena-4-foto-${n}`)
+      await pag.getByRole('button', { name: 'guardarla' }).click()
+      await pag.waitForTimeout(500)
+    }
+    await foto(pag, 'escena-5-abiertos')
+    await pag.context().close()
+  },
+
+  async santa() {
+    const pag = await abrir({ fecha: '2026-12-23T10:00', nombre: 'santa' })
+    const santa = pag.getByLabel('Saludar a Santa')
+    await santa.waitFor({ timeout: 9000 })
+    await pag.waitForTimeout(7000)
+    await santa.click({ force: true })
+    await pag.waitForTimeout(350)
+    await foto(pag, 'santa')
+    await pag.context().close()
+  },
+
   async paginas() {
     for (const ruta of ['/linea-del-tiempo', '/juego', '/diccionario', '/frasco', '/playlist', '/estadisticas', '/momento/nace-ovi']) {
       const nombre = `pagina${ruta.replaceAll('/', '-')}`
@@ -157,6 +196,8 @@ const PASADAS = {
       await sinBaile(pag, nombre)
       await pag.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
       await pag.waitForTimeout(900)
+      await pag.getByLabel('Saludar al que está en la nieve').click()
+      await pag.waitForTimeout(700)
       await foto(pag, `${nombre}-abajo`)
       await pag.context().close()
     }

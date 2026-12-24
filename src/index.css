@@ -252,6 +252,17 @@
   45% { transform: scale(1.08); }
 }
 
+/* Las luces de Navidad: se quedan encendidas y cada tanto bajan un poco.
+   Nunca se apagan del todo, que una luz que parpadea entera marea. */
+@keyframes titila {
+  0%, 60%, 100% { opacity: 1; }
+  80% { opacity: 0.38; }
+}
+
+@utility anima-titila {
+  animation: titila 3.4s ease-in-out infinite;
+}
+
 @utility anima-flotar {
   animation: flotar 6s ease-in-out infinite;
 }

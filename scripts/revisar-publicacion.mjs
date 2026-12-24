@@ -19,6 +19,7 @@ import { huellaDelJuego } from './huella-juego.mjs'
 const RAIZ = path.resolve(import.meta.dirname, '..')
 const MOMENTOS = path.join(RAIZ, 'src', 'content', 'momentos.ts')
 const INSTANTES = path.join(RAIZ, 'src', 'content', 'instantes.ts')
+const NAVIDAD = path.join(RAIZ, 'src', 'content', 'navidad.ts')
 const CIFRADO = path.join(RAIZ, 'public', 'cifrado')
 const MANIFIESTO = path.join(CIFRADO, 'chats.manifiesto.json')
 const MEDIOS = path.join(CIFRADO, 'media')
@@ -99,7 +100,7 @@ if (existsSync(PROHIBIDOS)) {
 
 /** Los nombres que la web pide: fotos: [{ src: 'momento9-1' }] */
 const fotosPedidas = new Set()
-for (const archivo of [MOMENTOS, INSTANTES]) {
+for (const archivo of [MOMENTOS, INSTANTES, NAVIDAD]) {
   if (!existsSync(archivo)) continue
   for (const m of readFileSync(archivo, 'utf8').matchAll(/src: '([^']+)'/g)) {
     fotosPedidas.add(m[1])

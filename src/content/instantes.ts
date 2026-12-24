@@ -64,4 +64,17 @@ export const instantes: Instante[] = [
       { src: 'fotox3', alt: 'Ese jueves, en el parqueo de la universidad' },
     ],
   },
+  {
+    id: 'la-nochebuena-en-tu-casa',
+    fecha: '2025-12-24',
+    lugar: 'Tu casa',
+    texto:
+      'Llegué un rato a dejarte los regalos y a que me dieras los míos. Fue poquito tiempo y alcanzó para estas tres.',
+    flor: 'rosa-roja',
+    fotos: [
+      { src: 'navidad2025-1', alt: 'Vos con tu perrita en brazos, delante del arbolito con luces' },
+      { src: 'navidad2025-2', alt: 'Vos guiñando un ojo con la trompita parada, apoyada en mi cabeza' },
+      { src: 'navidad2025-3', alt: 'Los dos en tu casa, vos riéndote apoyada en mi cabeza' },
+    ],
+  },
 ]
