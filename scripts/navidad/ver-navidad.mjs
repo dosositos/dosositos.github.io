@@ -242,13 +242,21 @@ const PASADAS = {
     await foto(pag, 'escena-2-encendiendo')
     await pag.waitForTimeout(2600)
     await foto(pag, 'escena-3-encendido')
+    // El 3 y el 2 no se abren antes que el 1.
+    for (const n of [3, 2]) {
+      await pag.getByLabel(`Abrir el regalo ${n} de 3`).click({ force: true })
+      await pag.waitForTimeout(500)
+      if (await pag.locator('[role=dialog]').count()) quejas.push(`escena: el regalo ${n} se abrió antes de tiempo`)
+    }
+    await foto(pag, 'escena-3b-en-orden')
     for (const n of [1, 2, 3]) {
-      await pag.getByLabel(`Abrir el regalo ${n} de 3`).click()
+      await pag.getByLabel(`Abrir el regalo ${n} de 3`).click({ force: true })
       await pag.locator('[role=dialog] img').waitFor()
       await pag.waitForTimeout(1300)
       await foto(pag, `escena-4-foto-${n}`)
       await pag.getByRole('button', { name: 'guardarla' }).click()
-      await pag.waitForTimeout(500)
+      await pag.waitForTimeout(1200)
+      if (n < 3) await foto(pag, `escena-4-sigue-${n + 1}`)
     }
     await foto(pag, 'escena-5-abiertos')
     await pag.context().close()

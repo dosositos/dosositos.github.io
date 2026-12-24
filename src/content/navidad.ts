@@ -22,12 +22,12 @@ export const FOTOS_DE_NAVIDAD: Foto[] = [
   {
     src: 'navidad2025-1',
     alt: 'Vos con tu perrita en brazos, delante del arbolito con luces',
-    pie: 'vos, tu perrita y el arbolito',
+    pie: 'vos, Polly y tu arbolito, que ahora es más grande',
   },
   {
     src: 'navidad2025-2',
     alt: 'Vos guiñando un ojo con la trompita parada, apoyada en mi cabeza',
-    pie: 'primero esta cara',
+    pie: 'primero hiciste esta cara. por cierto, hemos cambiado muchísimo los dos',
   },
   {
     src: 'navidad2025-3',
@@ -36,10 +36,15 @@ export const FOTOS_DE_NAVIDAD: Foto[] = [
   },
 ]
 
-/** Los textos de la escena. */
+/** Los textos de la escena. `{n}` es el número del regalo que toca. */
 export const ESCENA = {
   apagado: 'tocá el arbolito',
-  encendido: 'ahora abrí los regalos',
+  encendido: 'cada regalo trae una foto, empezá por el 1',
+  sigue: 'ahora abrí el {n}',
+  ultimo: 'falta el {n}, el último',
+  enOrden: 'ese todavía no, primero el {n}',
+  globitoArbol: 'tocame',
+  globitoRegalo: 'abrime',
   abiertos: 'son de la Navidad pasada, en tu casa',
   cerrarFoto: 'guardarla',
   santa: '¡jo, jo, jo!',

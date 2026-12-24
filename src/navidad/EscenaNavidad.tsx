@@ -18,7 +18,8 @@ import type { Foto } from '@/types'
  * Llega apagado. Al tocarlo se encienden las luces de abajo hacia arriba y
  * la estrella al final, y ya se queda así toda la temporada: encender el
  * arbolito es algo que se hace una vez. Los tres regalos de adelante traen
- * las fotos de la Navidad de 2025.
+ * las fotos de la Navidad de 2025, y se abren en orden porque la segunda y la
+ * tercera son un chiste en dos partes. Un globito dice siempre qué toca ahora.
  */
 
 const CAJA = '0 0 400 500'
@@ -56,6 +57,8 @@ export function EscenaNavidad() {
   const [encendido, setEncendido] = useState(() => leer(LLAVE) === temporada)
   const [abiertos, setAbiertos] = useState<number[]>([])
   const [foto, setFoto] = useState<number | null>(null)
+  // El que tocó sin que le tocara. El `vez` es para que vuelva a temblar.
+  const [apurado, setApurado] = useState<{ i: number; vez: number } | null>(null)
   const [renglon1, renglon2] = cartelDelDuende(ahora)
 
   function encender() {
@@ -68,12 +71,29 @@ export function EscenaNavidad() {
     }
   }
 
+  // Se abren en fila, así que el que sigue es siempre el primero cerrado.
+  const toca = abiertos.length
+  const todosAbiertos = toca === REGALITOS.length
+
   function abrir(i: number) {
-    if (!abiertos.includes(i)) setAbiertos([...abiertos, i])
+    if (i > toca) {
+      setApurado({ i, vez: (apurado?.vez ?? 0) + 1 })
+      return
+    }
+    encender()
+    setApurado(null)
+    if (i === toca) setAbiertos([...abiertos, i])
     setFoto(i)
   }
 
-  const todosAbiertos = abiertos.length === REGALITOS.length
+  const indicacion = () => {
+    const con = (frase: string) => frase.replace('{n}', String(toca + 1))
+    if (todosAbiertos) return ESCENA.abiertos
+    if (apurado) return con(ESCENA.enOrden)
+    if (!encendido) return ESCENA.apagado
+    if (toca === 0) return ESCENA.encendido
+    return con(toca === REGALITOS.length - 1 ? ESCENA.ultimo : ESCENA.sigue)
+  }
 
   return (
     <section aria-label="El arbolito de Navidad" className="relative -mx-5 -mt-10 flex w-screen max-w-lg flex-col items-center self-center">
@@ -182,36 +202,74 @@ export function EscenaNavidad() {
           disabled={encendido}
           aria-label={encendido ? 'El arbolito está encendido' : 'Encender el arbolito'}
           className="absolute left-[27%] top-[9%] h-[52%] w-[46%] cursor-pointer rounded-[50%] disabled:cursor-default"
-        />
+        >
+          {!encendido && toca === 0 && <Globito className="top-[52%]">{ESCENA.globitoArbol}</Globito>}
+        </button>
         {REGALITOS.map((r, i) => (
           <motion.button
             key={r.envoltorio}
             type="button"
             onClick={() => abrir(i)}
             aria-label={`Abrir el regalo ${i + 1} de ${REGALITOS.length}`}
+            aria-disabled={i > toca}
             whileTap={sinMovimiento ? undefined : { scale: 0.92 }}
-            // Se mueven solitos cuando el árbol ya está encendido, para que
-            // se sepa que ahora les toca a ellos.
-            animate={encendido && !abiertos.includes(i) && !sinMovimiento ? { rotate: [0, -5, 5, -3, 2, 0] } : { rotate: 0 }}
-            transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 4.4, delay: MS_DE_ENCENDIDO / 1000 + 0.8 + i * 0.5 }}
+            // Solo se mueve el que toca, para que se sepa cuál es.
+            animate={encendido && i === toca && !sinMovimiento ? { rotate: [0, -5, 5, -3, 2, 0] } : { rotate: 0 }}
+            transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 1.8, delay: i === 0 ? MS_DE_ENCENDIDO / 1000 : 0.4 }}
             className="absolute bottom-0 aspect-[90/80] w-[22.5%] -translate-x-1/2 cursor-pointer"
             style={{ left: `${(r.x / 400) * 100}%` }}
           >
-            <svg viewBox="-45 -72 90 80" aria-hidden className="h-full w-full overflow-visible">
+            <motion.svg
+              key={apurado?.i === i ? apurado.vez : 'quieto'}
+              viewBox="-45 -72 90 80"
+              aria-hidden
+              className="h-full w-full overflow-visible"
+              animate={apurado?.i === i && !sinMovimiento ? { x: [0, -5, 5, -4, 3, 0] } : undefined}
+              transition={{ duration: 0.4 }}
+            >
               <Paquete ancho={r.ancho} alto={r.alto} envoltorio={r.envoltorio} abierto={abiertos.includes(i)} />
-            </svg>
+              {/* la etiqueta con su número */}
+              <g transform={`translate(${r.ancho / 2 - 7} -11)`}>
+                <circle r="9" fill="#f8f4e8" stroke="#7a5230" strokeWidth="1.2" />
+                <text textAnchor="middle" y="5" fontSize="16" fill="#7c1122" style={{ fontFamily: 'var(--font-mano)', fontWeight: 700 }}>{i + 1}</text>
+              </g>
+            </motion.svg>
+            {encendido && i === toca && (
+              <Globito className="bottom-[74%]" tarda={i === 0 && foto === null ? 1.2 : 0.3}>{ESCENA.globitoRegalo}</Globito>
+            )}
           </motion.button>
         ))}
       </motion.div>
 
-      <p className="fuente-mano mt-7 px-6 text-center text-xl text-texto-suave" aria-live="polite">
-        {todosAbiertos ? ESCENA.abiertos : encendido ? ESCENA.encendido : ESCENA.apagado}
+      <p className="fuente-mano mt-7 px-6 text-center text-2xl text-texto" aria-live="polite">
+        {indicacion()}
       </p>
 
       <AnimatePresence>
         {foto !== null && <FotoDelRegalo key={foto} foto={FOTOS_DE_NAVIDAD[foto]} alCerrar={() => setFoto(null)} />}
       </AnimatePresence>
     </section>
+  )
+}
+
+/** El globito que señala lo que se toca ahora. Nunca hay más de uno. */
+function Globito({ children, className, tarda = 0.6 }: { children: string; className: string; tarda?: number }) {
+  const sinMovimiento = useReducedMotion() ?? false
+  return (
+    <motion.span
+      aria-hidden
+      initial={{ opacity: 0, scale: 0.6, x: '-50%' }}
+      animate={{ opacity: 1, scale: 1, x: '-50%', y: sinMovimiento ? 0 : [0, -7, 0] }}
+      transition={{
+        opacity: { delay: tarda, duration: 0.3 },
+        scale: { delay: tarda, type: 'spring', stiffness: 260, damping: 14 },
+        y: { delay: tarda, duration: 1.3, repeat: Infinity, ease: 'easeInOut' },
+      }}
+      className={`fuente-mano pointer-events-none absolute left-1/2 z-10 rounded-full bg-acento px-4 py-1 text-xl font-bold leading-tight text-fondo shadow-[0_6px_18px_rgb(0_0_0/0.45)] ${className}`}
+    >
+      {children}
+      <span className="absolute left-1/2 top-full -mt-1.5 h-3 w-3 -translate-x-1/2 rotate-45 bg-acento" />
+    </motion.span>
   )
 }
 
