@@ -184,6 +184,7 @@ npm run luna:puerta      # la luna de la portada en sus seis estados
                          # (necesita npm run dev en otra terminal)
 npm run luna:ropero      # la ropita puesta, una por una y todas juntas
 npm run luna:vestir      # la pantalla del ropero en el teléfono
+npm run iconos:dibujar   # las dos caritas de la pestaña (con y sin gorrito) → public/
 npm run navidad:probar   # ¿se pone y se quita el día que toca? (y la nieve)
 npm run navidad:ver      # fotos de la Navidad, fijando la fecha (con npm run dev)
 npm run secretos:cifrar  # private/publicable/ → public/cifrado/ (corre solo por hook)

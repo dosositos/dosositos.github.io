@@ -2,6 +2,12 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { esNavidad } from '@/lib/temporada'
 import { ahoraMismo } from '@/navidad/reloj'
 
+/** Les pone o les quita el gorrito a los ositos de la pestaña. */
+function ponerIconos(nombre: 'icono' | 'icono-navidad') {
+  document.querySelector('link[rel="icon"]')?.setAttribute('href', `/${nombre}.png`)
+  document.querySelector('link[rel="apple-touch-icon"]')?.setAttribute('href', `/${nombre}-telefono.png`)
+}
+
 interface Temporada {
   ahora: Date
   navidad: boolean
@@ -39,7 +45,9 @@ export function ProveedorTemporada({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!navidad) return
     document.documentElement.dataset.temporada = 'navidad'
+    ponerIconos('icono-navidad')
     return () => {
+      ponerIconos('icono')
       delete document.documentElement.dataset.temporada
     }
   }, [navidad])
