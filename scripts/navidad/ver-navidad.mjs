@@ -187,6 +187,62 @@ const PASADAS = {
     await pag.context().close()
   },
 
+  async sobre() {
+    // El 23, sellado: tocarlo no abre nada ni pide la carta
+    const antes = await abrir({ fecha: '2026-12-23T23:59', nombre: 'sobre-23' })
+    const pedidas = []
+    antes.on('request', (r) => r.url().includes('navidad.enc') && pedidas.push(r.url()))
+    const sellado = antes.getByLabel('La carta del 24').getByRole('button')
+    await sellado.scrollIntoViewIfNeeded()
+    await sellado.click()
+    await antes.waitForTimeout(900)
+    await foto(antes, 'sobre-1-sellado')
+    if (await antes.locator('[role=dialog]').count()) quejas.push('sobre: se abrió antes del 24')
+    if (pedidas.length) quejas.push('sobre: pidió la carta antes del 24')
+
+    // Pasa la medianoche con la página abierta, sin recargar
+    await antes.clock.setFixedTime(new Date('2026-12-24T00:00:02-06:00'))
+    await antes.getByRole('button', { name: 'rompé el sello' }).waitFor({ timeout: 5000 })
+    await antes.waitForTimeout(21_000)
+    const portada = await antes.locator('main').innerText()
+    if (!portada.includes('25 flores')) quejas.push('sobre: a medianoche el jardín no llegó a 25')
+    const boton = antes.getByRole('button', { name: 'rompé el sello' })
+    await boton.scrollIntoViewIfNeeded()
+    await antes.waitForTimeout(500)
+    await foto(antes, 'sobre-2-listo')
+    await boton.click()
+    for (const [i, ms] of [350, 450, 500].entries()) {
+      await antes.waitForTimeout(ms)
+      await foto(antes, `sobre-3-abriendo-${i + 1}`)
+    }
+    await antes.locator('[role=dialog] img').waitFor()
+    await antes.waitForTimeout(3200)
+    await foto(antes, 'sobre-4-carta')
+    const titular = await antes.locator('#carta-del-24').innerText()
+    if (titular.trim() !== '2 años y 1 mes') quejas.push(`sobre: la carta dice «${titular}»`)
+    await antes.locator('[role=dialog]').evaluate((el) => el.scrollTo(0, 620))
+    await antes.waitForTimeout(400)
+    await foto(antes, 'sobre-5-carta-texto')
+    await antes.locator('[role=dialog]').evaluate((el) => el.scrollTo(0, 99_999))
+    await antes.waitForTimeout(400)
+    await foto(antes, 'sobre-6-carta-final')
+    await antes.getByRole('button', { name: 'ver el jardín' }).click()
+    await antes.waitForTimeout(5200)
+    await antes.getByLabel('La flor del mes 25').click()
+    await antes.waitForTimeout(600)
+    await foto(antes, 'jardin')
+    const flores = await antes.getByLabel(/^La flor del mes/).count()
+    if (flores !== 25) quejas.push(`jardín: hay ${flores} flores y tocan 25`)
+    const lados = await antes.getByLabel('La flor del mes 7').boundingBox()
+    if (lados.width < 44 || lados.height < 44) quejas.push('jardín: las flores son muy chiquitas para el dedo')
+    // Escape cierra y el foco vuelve al sobre
+    await antes.getByRole('button', { name: 'leerla otra vez' }).click()
+    await antes.locator('[role=dialog]').waitFor()
+    await antes.keyboard.press('Escape')
+    await antes.locator('[role=dialog]').waitFor({ state: 'detached' })
+    await antes.context().close()
+  },
+
   async paginas() {
     for (const ruta of ['/linea-del-tiempo', '/juego', '/diccionario', '/frasco', '/playlist', '/estadisticas', '/momento/nace-ovi']) {
       const nombre = `pagina${ruta.replaceAll('/', '-')}`

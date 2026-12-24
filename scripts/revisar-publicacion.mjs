@@ -241,6 +241,19 @@ if (huellaAhora) {
   console.log(`  ✓ ${recibo.frases} frases del juego cifradas y al día`)
 }
 
+// ── La carta del 24 ───────────────────────────────────────────────
+// Se abre una noche al año. Si falta, ella rompe el sello y no hay nada.
+if (!existsSync(path.join(CIFRADO, 'navidad.enc'))) {
+  fallar(
+    'Falta public/cifrado/navidad.enc',
+    `    Es la carta que se abre el 24 de diciembre. Va en
+    private/publicable/navidad.json, con el año como llave. Corré:
+
+      ${COMANDO}`,
+  )
+}
+console.log('  ✓ la carta del 24 cifrada')
+
 // ── Un día como hoy ───────────────────────────────────────────────
 // La portada enseña lo que se dijeron esta misma fecha en otros años.
 // Si falta el archivo del mes, la sección desaparece sin decir nada —

@@ -10,10 +10,13 @@ import { UnDiaComoHoy } from '@/componentes/UnDiaComoHoy'
 import { FECHAS, OSITA, OSITO } from '@/content/config'
 import { REGALO } from '@/content/regalo'
 import { celebracionDeHoy } from '@/lib/celebraciones'
+import { esNochebuena } from '@/lib/temporada'
 import { diasQueFaltan, proximoAniversario, proximoMesiversario } from '@/lib/tiempo'
 import { useTrazo } from '@/lib/trazo'
 import { EscenaNavidad } from '@/navidad/EscenaNavidad'
+import { JardinDeMeses } from '@/navidad/JardinDeMeses'
 import { SantaCruzando } from '@/navidad/SantaCruzando'
+import { SobreDeNavidad } from '@/navidad/SobreDeNavidad'
 import { useTemporada } from '@/navidad/ProveedorTemporada'
 
 const SECCIONES = [
@@ -135,7 +138,15 @@ export function Portada() {
         </motion.p>
       </header>
 
-      {navidad && <EscenaNavidad />}
+      {/* ── La temporada ─────────────────────────────────────────
+          El 24 manda el mes que cumplen, y el sobre va de primero. Los
+          demás días manda el arbolito. Con llaves, para que a la
+          medianoche cambien de lugar sin volver a empezar. */}
+      {navidad &&
+        (esNochebuena(ahora)
+          ? [<SobreDeNavidad key="sobre" />, <EscenaNavidad key="escena" />]
+          : [<EscenaNavidad key="escena" />, <SobreDeNavidad key="sobre" />])}
+      {navidad && <JardinDeMeses />}
 
       {/* ── El oso blanco: de dónde viene el apodo ─────────────
           Guardado, no borrado. En la portada no terminaba de quedar;

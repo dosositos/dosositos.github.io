@@ -111,6 +111,17 @@ export function EscenaNavidad() {
               <stop offset="0%" stopColor="#a9bfd8" />
               <stop offset="100%" stopColor="#7f98b6" />
             </linearGradient>
+            {/* En la computadora la loma se deshace a los lados. En el teléfono
+                esa parte queda fuera de la pantalla. */}
+            <linearGradient id="nv-lados" gradientUnits="userSpaceOnUse" x1="-160" x2="560" y1="0" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.2" stopColor="#fff" />
+              <stop offset="0.8" stopColor="#fff" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <mask id="nv-orilla" maskUnits="userSpaceOnUse" x="-160" y="300" width="720" height="240">
+              <rect x="-160" y="300" width="720" height="240" fill="url(#nv-lados)" />
+            </mask>
             <radialGradient id="nv-farol">
               <stop offset="0%" stopColor="#ffe9b0" stopOpacity="0.85" />
               <stop offset="40%" stopColor="#f7cf7c" stopOpacity="0.28" />
@@ -124,7 +135,7 @@ export function EscenaNavidad() {
             <Pino x={296} y={344} escala={0.85} tono="#143a29" />
             <Pino x={382} y={354} escala={1.25} tono="#143a29" />
           </g>
-          <path d="M-14,356C60,330 130,346 200,342C280,338 350,328 414,352V440H-14Z" fill="url(#nv-loma-atras)" />
+          <path d="M-160,384C-110,372 -60,366 -14,356C60,330 130,346 200,342C280,338 350,328 414,352C460,366 510,374 560,386V425C510,415 460,407 414,400H-14C-60,411 -110,417 -160,425Z" fill="url(#nv-loma-atras)" mask="url(#nv-orilla)" />
 
           {/* el farol */}
           <circle cx="50" cy="196" r="74" fill="url(#nv-farol)" />
@@ -154,7 +165,7 @@ export function EscenaNavidad() {
 
         {/* ── Adelante ─────────────────────────────────────────── */}
         <svg viewBox={CAJA} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
-          <path d="M-14,398C40,374 110,384 180,380C262,375 340,374 414,394V524H-14Z" fill="url(#nv-loma)" />
+          <path d="M-160,424C-110,416 -60,410 -14,398C40,374 110,384 180,380C262,375 340,374 414,394C460,406 510,414 560,424V524H-160Z" fill="url(#nv-loma)" mask="url(#nv-orilla)" />
           <Gnomo x={52} y={422} escala={0.86} />
           <Carretita x={326} y={424} escala={0.76}>
             <Bordado id="boo" x={2} y={-34} lado={60} gorro={{ x: 0.52, y: 0.15, escala: 0.58, giro: -6 }} />

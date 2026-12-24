@@ -38,7 +38,7 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 - [x] **T1** Temporada y fechas (`src/lib/temporada.ts`, arreglo del 24). Ruta: directa.
 - [x] **T2** Nieve que se acumula y se barre. Ruta: escritor delegado (2+ archivos no triviales).
 - [x] **T3** Escena del árbol, fotos, adornos y paisaje por página. Ruta: escritor delegado (2+ archivos no triviales).
-- [ ] **T4** Sobre, carta cifrada y jardín de los meses. Ruta: escritor delegado.
+- [x] **T4** Sobre, carta cifrada y jardín de los meses. Ruta: escritor delegado (2+ archivos no triviales).
 - [ ] **T5** Repaso de textos, pruebas en pantalla de teléfono y computadora, documentación.
 
 ## Criterios de aceptación
@@ -54,3 +54,5 @@ Fotos y carta siempre cifradas. Terceros por parentesco. Español con vos.
 - **T2**: manto con 12 comprobaciones en verde; en Chrome táctil, una barrida bajó la nieve de 1918 a 1354 y a los 9 s iba por 1663, sin mover la página. Se apagó el «atrás» por arrastre lateral, que sacaba de la web al barrer.
 - **T2** quedó en `08dbbd8`.
 - **T3**: árbol apagado, encendido y con los tres regalos abiertos, Santa saludando y las siete páginas miradas en captura a 360 y 412 px. `revisar` cuenta 29 fotos (antes 26) porque ya mira también las de `navidad.ts`.
+- **T3** quedó en `1739b5a`.
+- **T4**: `navidad:ver sobre` pasa de las 23:59 del 23 a las 00:00 del 24 con la página abierta: antes no abre ni pide la carta, después sí, y el jardín llega a 25 flores. Escape cierra. Portada a 360 y 412 px, computadora, movimiento reducido y puerta, sin errores ni baile de lado. `revisar` se cae si falta `navidad.enc`. Pendiente: que Armando apruebe la carta.

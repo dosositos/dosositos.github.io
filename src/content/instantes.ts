@@ -69,7 +69,7 @@ export const instantes: Instante[] = [
     fecha: '2025-12-24',
     lugar: 'Tu casa',
     texto:
-      'Llegué un rato a dejarte los regalos y a que me dieras los míos. Fue poquito tiempo y alcanzó para estas tres.',
+      'Llegué un rato a tu casa y hubo regalos de ida y de vuelta. Fue poquito tiempo y alcanzó para estas tres.',
     flor: 'rosa-roja',
     fotos: [
       { src: 'navidad2025-1', alt: 'Vos con tu perrita en brazos, delante del arbolito con luces' },

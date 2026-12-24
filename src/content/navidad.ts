@@ -60,3 +60,52 @@ export const VECINOS: Record<string, { quien: Vecino; frase: string }> = {
 
 /** El de las páginas que no están en la lista, como la de cada momento. */
 export const VECINO_DE_SIEMPRE = { quien: 'muneco' as Vecino, frase: 'yo me quedo cuidando este recuerdo' }
+
+/** Lo que llega descifrado de navidad.enc, una carta por año. */
+export interface CartaDelMes {
+  titulo: string
+  parrafos: string[]
+  cierre: string
+  firma: string
+}
+
+/**
+ * Los textos del sobre. Es de los dos y del mes que cumplen, no de la
+ * Navidad: por eso se abre a la medianoche en que empieza el 24.
+ * `{meses}` se cambia solo por «2 años y 1 mes».
+ */
+export const SOBRE = {
+  antes: 'el 24 cumplimos',
+  hoy: 'hoy cumplimos',
+  despues: 'el 24 cumplimos',
+  deNovios: 'de novios',
+  para: 'para mi osita',
+  sellado: 'se abre cuando empiece el 24',
+  apurada: 'todavía no, osita',
+  abrir: 'rompé el sello',
+  otraVez: 'leerla otra vez',
+  alJardin: 'ver el jardín',
+  cerrar: 'cerrar la carta',
+  noAbre: 'La carta no quiso bajar. Revisá el internet y volvé a tocar el sobre.',
+  foto: { src: 'navidad2025-3', alt: 'Los dos en tu casa, vos riéndote apoyada en mi cabeza' },
+} as const
+
+/** La que sale si un año no se escribió carta. Así el sobre nunca queda vacío. */
+export const CARTA_DE_RESPALDO: CartaDelMes = {
+  titulo: 'otro 24 con vos',
+  parrafos: [
+    'Hoy cumplimos {meses}.',
+    'Cada mes tiene su flor en el jardín de abajo. La última de la fila es la de hoy, y el capullo de al lado es el mes que viene.',
+  ],
+  cierre: 'Feliz mes, osita.',
+  firma: '— tu osito',
+}
+
+export const JARDIN = {
+  titulo: 'el jardín de los meses',
+  explicacion: 'una flor por cada 24 desde que dijiste que sí',
+  invitacion: 'tocá una para ver cuál es',
+  primera: 'la primera',
+  laDeAhora: 'la más nueva',
+  capullo: 'este se abre el',
+} as const
